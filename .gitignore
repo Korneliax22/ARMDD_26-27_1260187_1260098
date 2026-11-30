@@ -1,0 +1,26 @@
+# Local SSIS project parameters (each team member keeps local paths/server settings)
+Project.params
+**/Project.params
+
+# Visual Studio / SSIS build and user files
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+*.dtproj.user
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.ispac
+
+# Local database files
+*.mdf
+*.ldf
+
+# Power BI and OS temp files
+*.pbix.tmp
+Thumbs.db
+.DS_Store
+desktop.ini
