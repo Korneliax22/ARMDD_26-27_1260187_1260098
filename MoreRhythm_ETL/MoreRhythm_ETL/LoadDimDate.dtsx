@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/30/2026 5:12:12 PM"
@@ -11,9 +11,2184 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package3"
   DTS:PackageType="5"
-  DTS:VersionGUID="{14DBF94C-FECB-4422-8F8C-93B63F734B36}">
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{AFE4C25E-CB71-4E76-8898-E3F87DB35E66}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CSV_DimDate]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{217BC89A-D040-4D70-8706-CFD399E9E7AD}"
+      DTS:ObjectName="CSV_DimDate">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\DimDate.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2070"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Temp\ARMDD\ARMDD_26-27_1260187_1260098\Files\DimDate.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="133"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PK_Date"
+              DTS:DTSID="{DDB42AB9-A72E-4B99-924F-BFA59635C895}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Name"
+              DTS:DTSID="{45EDC726-30EB-46C3-8083-8007663F0F65}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year"
+              DTS:DTSID="{3B9CF0A5-26E8-4B09-B972-7A3F943437FB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year_Name"
+              DTS:DTSID="{328C2145-1F39-45D2-BFFF-B4E5FB258A52}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year"
+              DTS:DTSID="{1CAABE17-3B9C-43F3-B82C-7E8D5F0C25F6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Name"
+              DTS:DTSID="{229D43AA-53AC-4026-9CF2-1B89FCF7342C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter"
+              DTS:DTSID="{3F46E1D4-DD31-4062-A478-1608842F921E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Name"
+              DTS:DTSID="{583FB6A3-BFBD-4A03-B3C0-8E0FAB86966F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester"
+              DTS:DTSID="{773F2A8A-7FC4-414B-9156-FC36E30CA317}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Name"
+              DTS:DTSID="{237C3B64-2177-44C8-8C3E-CB5C2F66E5E8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month"
+              DTS:DTSID="{30D92634-0A2D-4019-92D1-BC1B603442CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Name"
+              DTS:DTSID="{8627B66E-4910-46D3-B6A6-ECB2AAD1BAD4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days"
+              DTS:DTSID="{653D75A7-229E-4004-A60F-C5FA3589667F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Name"
+              DTS:DTSID="{235F7931-C113-4BFE-A1FE-5841D5BF4D32}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week"
+              DTS:DTSID="{9BB497C5-1E6B-44E4-AF25-5E66C827409C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Name"
+              DTS:DTSID="{553C415E-43AE-495C-A086-5945ED3A8CCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Year"
+              DTS:DTSID="{FD1D7910-B5DA-4796-82EE-80DE06FEB889}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Year_Name"
+              DTS:DTSID="{588910F6-348F-421E-95E6-5358383B55D6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Half_Year"
+              DTS:DTSID="{E6B6C2E4-7A05-4980-B2E6-9D61FC86FFFD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Half_Year_Name"
+              DTS:DTSID="{9EBEA56B-8A88-4D23-B7A2-7AE8D905B509}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Trimester"
+              DTS:DTSID="{FB47B323-FEC4-4B1F-8247-9850D579240D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Trimester_Name"
+              DTS:DTSID="{858F6D6C-8F1B-4264-8621-B62E25435BD7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Quarter"
+              DTS:DTSID="{A2ABD107-652F-473B-8421-D8E59EB3CB38}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Quarter_Name"
+              DTS:DTSID="{35893582-8675-4A2A-8331-E66F4F5A62EA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Month"
+              DTS:DTSID="{AEE2E71B-6590-4F1F-B330-DD6CFDE1507E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Month_Name"
+              DTS:DTSID="{E5FFC45C-9305-4E2B-9B87-CAA601D8F516}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Ten_Days"
+              DTS:DTSID="{D4BB3361-F5E2-478D-AF8A-4E01060C3E0D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Ten_Days_Name"
+              DTS:DTSID="{267DC1A3-3EF3-4943-B498-E09D9861F9D9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Week"
+              DTS:DTSID="{A326503C-F73F-4285-B3B1-53B8889581AD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Week_Name"
+              DTS:DTSID="{22290723-E04A-4CE7-9B42-951D4A5144CA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Of_Year"
+              DTS:DTSID="{03C59561-88BF-4D4B-AE2E-5B1DCDAA4E29}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Of_Year_Name"
+              DTS:DTSID="{5AFDFB4D-488B-4F2B-825E-40D3C459CAD1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Year"
+              DTS:DTSID="{04B5D8E4-13CB-4F7E-8065-8D47BE32EF75}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Year_Name"
+              DTS:DTSID="{D0D74CF0-661A-483F-BEF7-0CB4A693537E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Half_Year"
+              DTS:DTSID="{644C99CF-280B-438F-9721-0063F7D3AB0B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Half_Year_Name"
+              DTS:DTSID="{B9643073-9CCC-43C6-97F4-9928B67557C8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Trimester"
+              DTS:DTSID="{F895A15E-B77C-465B-A714-1E042FC80143}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Trimester_Name"
+              DTS:DTSID="{54FFA51F-7E1E-4DF7-B078-CD61D3F85B8E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Quarter"
+              DTS:DTSID="{77BD4860-7C77-4974-8DB7-7283A059FF4E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Quarter_Name"
+              DTS:DTSID="{23033463-D5A7-420A-B3A6-371300AD170B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Month"
+              DTS:DTSID="{C8C2D365-E613-41A1-AA12-22CFE95281FC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Month_Name"
+              DTS:DTSID="{B902B027-CA2E-44A6-81E1-9184DF791A09}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Year"
+              DTS:DTSID="{FAFCF474-A7FA-4558-AFCC-EE72DF9C42A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Year_Name"
+              DTS:DTSID="{54ED284C-759C-42B2-8F8E-5D12684D3EED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Half_Year"
+              DTS:DTSID="{650FE134-0BA3-4EE2-863B-1E358E41FE07}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Half_Year_Name"
+              DTS:DTSID="{358D604F-71CE-4E20-B26C-1BC179489ACB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Trimester"
+              DTS:DTSID="{D5FD4020-1626-4D28-B21E-7267B8F27ABD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Trimester_Name"
+              DTS:DTSID="{22269B80-2635-4ED3-8DD5-CEEE19EF5998}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Quarter"
+              DTS:DTSID="{B57F09DE-17F4-4A83-9FD5-B2BAF392A989}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Quarter_Name"
+              DTS:DTSID="{CBF0A2C1-03CB-4DB6-B656-3B59C50EEF58}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Year"
+              DTS:DTSID="{33B88C0A-47D7-4B62-9E16-4A48A272C522}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Year_Name"
+              DTS:DTSID="{C85249BF-A543-45C1-B0CC-6371EB31FF9B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Half_Year"
+              DTS:DTSID="{125422FA-5C70-4F39-B1AF-E3AB3B63C686}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Half_Year_Name"
+              DTS:DTSID="{3C8574CB-17E0-465A-B027-330542D501D9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Of_Year"
+              DTS:DTSID="{8D4EB319-5C25-4DB8-9FEE-56FA15F5E32C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Of_Year_Name"
+              DTS:DTSID="{022BB904-C6A5-406B-8197-71E935490C71}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Of_Year"
+              DTS:DTSID="{C5FFF30C-0123-4B64-96A0-2083CBC914C7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Of_Year_Name"
+              DTS:DTSID="{9ABBFBB1-9360-4968-94AE-74378BE62FD3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Year"
+              DTS:DTSID="{813061CC-5C13-4BB2-818C-677717CF49DB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Year_Name"
+              DTS:DTSID="{45666C34-5B4B-40CE-9B52-A168F8BF3BC2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Week"
+              DTS:DTSID="{9D5D575B-5796-40A9-A353-C7030DCAC1BB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Week_Name"
+              DTS:DTSID="{C8FFAE4E-1A55-44F2-B609-EAB1BC874F52}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day"
+              DTS:DTSID="{513D2070-8E9B-4604-BC82-D3395F853611}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day_Name"
+              DTS:DTSID="{7B2F2476-AC04-485F-8D88-D9C2E004AAB0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day_Of_Year"
+              DTS:DTSID="{F05548CE-EB18-4492-8F61-EBBA4E003CFC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day_Of_Year_Name"
+              DTS:DTSID="{247F87D5-29DF-4EA6-BC93-9768682CEB31}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day_Of_Week"
+              DTS:DTSID="{52296D01-8A20-4658-8785-9022B240B584}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Day_Of_Week_Name"
+              DTS:DTSID="{CC78F1A5-3895-4295-A3EC-641D955166C9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Week_Of_Year"
+              DTS:DTSID="{BE22B1DF-9F1C-4F05-A235-F4381590F2E6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ISO_8601_Week_Of_Year_Name"
+              DTS:DTSID="{8062A169-7C2B-46A5-B231-CA62ECD5E111}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="18"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year(yyyy)"
+              DTS:DTSID="{51DD4993-D63A-471C-8326-16B3CA0BA3B8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="15"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MonthName"
+              DTS:DTSID="{7B7AB0FD-09BB-4688-8940-B259033A3DBE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="15"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DayOfWeekName"
+              DTS:DTSID="{957AE6E0-D715-4A29-9303-0181641BE849}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsWeekend"
+              DTS:DTSID="{833CC1CB-322D-4C8D-8B48-17BED204E56F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsMonthEnd"
+              DTS:DTSID="{16BDD84F-63BF-418B-AD76-033936E43FBB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateKey"
+              DTS:DTSID="{0F023C36-51AA-41C2-B457-F2D790E56191}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="15"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Season"
+              DTS:DTSID="{7BE5FE38-58E9-4E84-831C-C2D52935156C}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A89F8E35-6606-4E31-9A47-A88669E1071C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimDateNrOfRecord">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Is Dim_Date Empty?"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{11F0014F-2E1A-4825-9379-6EB5141B0B95}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Is Dim_Date Empty?"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Is Dim_Date Empty?\Conteggio righe"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Conteggio righe;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;0"
+              description="Conta le righe in un flusso di dati. Ad esempio, utilizzare il numero di righe elaborate per determinare se eseguire o meno operazioni di pulizia oppure aggiornare il testo in un messaggio di posta elettronica per comunicare l'avanzamento dell'elaborazione."
+              name="Conteggio righe">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile per la memorizzazione del conteggio delle righe."
+                  name="VariableName">User::DimDateNrOfRecord</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Is Dim_Date Empty?\Conteggio righe.Inputs[Conteggio righe Input 1]"
+                  hasSideEffects="true"
+                  name="Conteggio righe Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Is Dim_Date Empty?\Conteggio righe.Outputs[Conteggio righe Output 1]"
+                  name="Conteggio righe Output 1"
+                  synchronousInputId="Package\Is Dim_Date Empty?\Conteggio righe.Inputs[Conteggio righe Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Is Dim_Date Empty?\Origine OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origine OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;7"
+              description="Origine OLE DB"
+              name="Origine OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DateKey FROM dbo.Dim_Date WHERE DateKey &gt; 0</property>
+                <property
+                  dataType="System.String"
+                  description="Variabile che contiene il comando SQL da eseguire."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mapping tra i parametri nel comando SQL e le variabili."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Is Dim_Date Empty?\Origine OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{0E86F694-B275-4D4F-A9BA-3E516AB87AA6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB]"
+                  name="Output origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB]"
+                  isErrorOut="true"
+                  name="Output errori origine OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output errori origine OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Is Dim_Date Empty?.Paths[Output origine OLE DB]"
+              endId="Package\Is Dim_Date Empty?\Conteggio righe.Inputs[Conteggio righe Input 1]"
+              name="Output origine OLE DB"
+              startId="Package\Is Dim_Date Empty?\Origine OLE DB.Outputs[Output origine OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Dim_Date"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Attività Flusso di dati"
+      DTS:DTSID="{6D3CA1A5-C377-41D6-B202-9DD2EEBAFB9C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Dim_Date"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Dim_Date\Destinazione OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
+              description="Destinazione OLE DB"
+              name="Destinazione OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[dbo].[Dim_Date]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim_Date\Destinazione OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{0E86F694-B275-4D4F-A9BA-3E516AB87AA6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                  errorOrTruncationOperation="Inserimento"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Input destinazione OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Season]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Season"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[IsMonthEnd]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IsMonthEnd"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[IsWeekend]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IsWeekend"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[DayOfWeekName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="DayOfWeekName"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[MonthName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="MonthName"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[PK_Date]"
+                      cachedDataType="dbDate"
+                      cachedName="PK_Date"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Day_Of_Week]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Day_Of_Week"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Day_Of_Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Day_Of_Month"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ISO_8601_Week_Of_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ISO_8601_Week_Of_Year"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Month_Of_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Month_Of_Year"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Quarter_Of_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Quarter_Of_Year"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Half_Year_Of_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Half_Year_Of_Year"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Year(yyyy)]"
+                      cachedDataType="ui2"
+                      cachedName="Year(yyyy)"
+                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
+                      dataType="dbDate"
+                      name="FullDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
+                      dataType="ui1"
+                      name="DayOfWeekNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="DayOfWeekName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
+                      dataType="bool"
+                      name="IsWeekend" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
+                      dataType="ui1"
+                      name="DayOfMonth" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
+                      dataType="bool"
+                      name="IsMonthEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
+                      dataType="ui1"
+                      name="WeekNumberOfYear" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
+                      dataType="ui1"
+                      name="MonthNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
+                      dataType="ui1"
+                      name="QuarterNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
+                      dataType="ui1"
+                      name="HalfYearNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
+                      dataType="i2"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Season" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori destinazione OLE DB"
+                  synchronousInputId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim_Date\Origine file flat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Origine file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
+              description="Origine file flat"
+              localeId="2070"
+              name="Origine file flat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifica se le colonne di lunghezza zero vengono considerate Null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome di una colonna di output contenente il nome del file. Se non si specifica un nome, non verrà generata alcuna colonna di output con il nome di file."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim_Date\Origine file flat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CSV_DimDate]"
+                  connectionManagerRefId="Package.ConnectionManagers[CSV_DimDate]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat]"
+                  name="Output origine file flat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]"
+                      name="PK_Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Season]"
+                      length="15"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]"
+                      name="Season"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
+                      length="10"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]"
+                      name="IsMonthEnd"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
+                      length="10"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]"
+                      name="IsWeekend"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
+                      length="15"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]"
+                      name="DayOfWeekName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[MonthName]"
+                      length="15"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]"
+                      name="MonthName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]"
+                      dataType="ui2"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]"
+                      name="Year(yyyy)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]"
+                      name="Day_Of_Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]"
+                      name="Day_Of_Week"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]"
+                      name="Month_Of_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
+                      name="Quarter_Of_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
+                      name="Half_Year_Of_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversione"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
+                      length="50"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
+                      name="ISO_8601_Week_Of_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se la colonna utilizza le routine di analisi più veloci indipendenti dalle impostazioni locali."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indica se i dati sono in formato binario."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
+                      dataType="dbDate"
+                      name="PK_Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Date_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Week" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day_Of_Week" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Week_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Week_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Ten_Days_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trimester_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Trimester_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Half_Year_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Half_Year_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Week" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day_Of_Week" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Day_Of_Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Week_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year_Name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ISO_8601_Week_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
+                      dataType="ui2"
+                      name="Year(yyyy)" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[MonthName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="MonthName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="DayOfWeekName" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="IsWeekend" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="IsMonthEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Season]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Season" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat]"
+                  isErrorOut="true"
+                  name="Output errori origine file flat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonna di output degli errori per l'origine file flat"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                      name="Colonna di output degli errori per l'origine file flat" />
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Dim_Date.Paths[Output origine file flat]"
+              endId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+              name="Output origine file flat"
+              startId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{3F69A6C5-2BA9-45B9-9210-08015CB03500}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::DimDateNrOfRecord] == 0"
+      DTS:From="Package\Is Dim_Date Empty?"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Dim_Date" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Is Dim_Date Empty?"
+          TopLeft="68.5714287173992,62.7058822979771" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Load Dim_Date"
+          TopLeft="67.1428572857866,176.647058668692" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="156.171428717399,104.305882297977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-13.8285714316125,72.3411763707147"
+              Start="0,0"
+              End="-13.8285714316125,64.8411763707147">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1705881853573" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.1705881853573"
+                    Point2="0,36.1705881853573"
+                    Point3="-4,36.1705881853573" />
+                  <mssgle:LineSegment
+                    End="-9.82857143161254,36.1705881853573" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.82857143161254,36.1705881853573"
+                    Point2="-13.8285714316125,36.1705881853573"
+                    Point3="-13.8285714316125,40.1705881853573" />
+                  <mssgle:LineSegment
+                    End="-13.8285714316125,64.8411763707147" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-14.9142857158063,41.1705881853573,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Is Dim_Date Empty?">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\Is Dim_Date Empty?\Origine OLE DB"
+          TopLeft="43.5714286641807,31.3529411489885" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Is Dim_Date Empty?\Conteggio righe"
+          TopLeft="42.1428572325682,143.764705756338" />
+        <EdgeLayout
+          Id="Package\Is Dim_Date Empty?.Paths[Output origine OLE DB]"
+          TopLeft="118.857142948374,72.9529411489885">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,70.8117646073491"
+              Start="0,0"
+              End="0,63.3117646073491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,63.3117646073491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Is Dim_Date Empty?\Origine OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Dim_Date">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\Load Dim_Date\Origine file flat"
+          TopLeft="142.999997869134,70.9999989420176" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load Dim_Date\Destinazione OLE DB"
+          TopLeft="131.999998033047,199.999997019768" />
+        <EdgeLayout
+          Id="Package\Load Dim_Date.Paths[Output origine file flat]"
+          TopLeft="218.69999795109,112.599998942018">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,87.3999980777502"
+              Start="0,0"
+              End="0,79.8999980777502">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,79.8999980777502" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim_Date\Destinazione OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
