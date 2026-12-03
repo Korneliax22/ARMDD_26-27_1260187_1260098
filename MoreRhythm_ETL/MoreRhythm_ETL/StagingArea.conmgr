@@ -12,6 +12,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=(local);Initial Catalog=MoreRhythm_StagingArea;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{56DE286B-D40D-400A-9AB2-13965C50D9A1}(local).master1;Auto Translate=False;" />
+      DTS:ConnectionString="Data Source=(local);Initial Catalog=MoreRhythm_StagingArea;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{56DE286B-D40D-400A-9AB2-13965C50D9A1}(local).master1;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>

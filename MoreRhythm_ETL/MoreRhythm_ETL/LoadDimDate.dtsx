@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package3"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{AFE4C25E-CB71-4E76-8898-E3F87DB35E66}">
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{31077F24-13D6-40D2-B5AD-40ADE27BC724}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -918,11 +918,11 @@
           version="1">
           <components>
             <component
-              refId="Package\Load Dim_Date\Destinazione OLE DB"
+              refId="Package\Load Dim_Date\Insert Dim_Date"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
               description="Destinazione OLE DB"
-              name="Destinazione OLE DB"
+              name="Insert Dim_Date"
               usesDispositions="true"
               version="4">
               <properties>
@@ -975,7 +975,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Dim_Date\Destinazione OLE DB.Connections[OleDbConnection]"
+                  refId="Package\Load Dim_Date\Insert Dim_Date.Connections[OleDbConnection]"
                   connectionManagerID="{0E86F694-B275-4D4F-A9BA-3E516AB87AA6}:external"
                   connectionManagerRefId="Project.ConnectionManagers[DataMart]"
                   description="Connessione di run-time OLE DB utilizzata per accedere al database."
@@ -983,179 +983,179 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+                  refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB]"
                   errorOrTruncationOperation="Inserimento"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="Input destinazione OLE DB">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Season]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Season]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="15"
                       cachedName="Season"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Season]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[DateKey]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[DateKey]"
                       cachedDataType="i4"
                       cachedName="DateKey"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DateKey]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[IsMonthEnd]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[IsMonthEnd]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="IsMonthEnd"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsMonthEnd]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[IsWeekend]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[IsWeekend]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="10"
                       cachedName="IsWeekend"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsWeekend]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[DayOfWeekName]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[DayOfWeekName]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="15"
                       cachedName="DayOfWeekName"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DayOfWeekName]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[MonthName]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[MonthName]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="15"
                       cachedName="MonthName"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[MonthName]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[PK_Date]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[PK_Date]"
                       cachedDataType="dbDate"
                       cachedName="PK_Date"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[PK_Date]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Day_Of_Week]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Day_Of_Week]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="Day_Of_Week"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Week]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Day_Of_Month]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Day_Of_Month]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="Day_Of_Month"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Month]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[ISO_8601_Week_Of_Year]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[ISO_8601_Week_Of_Year]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="ISO_8601_Week_Of_Year"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Month_Of_Year]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Month_Of_Year]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="Month_Of_Year"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Month_Of_Year]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Quarter_Of_Year]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Quarter_Of_Year]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="Quarter_Of_Year"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Quarter_Of_Year]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Half_Year_Of_Year]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Half_Year_Of_Year]"
                       cachedCodepage="1252"
                       cachedDataType="str"
                       cachedLength="50"
                       cachedName="Half_Year_Of_Year"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]" />
                     <inputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[Year(yyyy)]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].Columns[Year(yyyy)]"
                       cachedDataType="ui2"
                       cachedName="Year(yyyy)"
-                      externalMetadataColumnId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]" />
+                      externalMetadataColumnId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Year(yyyy)]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DateKey]"
                       dataType="i4"
                       name="DateKey" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[FullDate]"
                       dataType="dbDate"
                       name="FullDate" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekNumber]"
                       dataType="ui1"
                       name="DayOfWeekNumber" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfWeekName]"
                       codePage="1252"
                       dataType="str"
                       length="15"
                       name="DayOfWeekName" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[IsWeekend]"
                       dataType="bool"
                       name="IsWeekend" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[DayOfMonth]"
                       dataType="ui1"
                       name="DayOfMonth" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[IsMonthEnd]"
                       dataType="bool"
                       name="IsMonthEnd" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[WeekNumberOfYear]"
                       dataType="ui1"
                       name="WeekNumberOfYear" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[MonthNumber]"
                       dataType="ui1"
                       name="MonthNumber" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[MonthName]"
                       codePage="1252"
                       dataType="str"
                       length="15"
                       name="MonthName" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[QuarterNumber]"
                       dataType="ui1"
                       name="QuarterNumber" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[HalfYearNumber]"
                       dataType="ui1"
                       name="HalfYearNumber" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[Year]"
                       dataType="i2"
                       name="Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB].ExternalColumns[Season]"
                       codePage="1252"
                       dataType="str"
                       length="15"
@@ -1165,22 +1165,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
+                  refId="Package\Load Dim_Date\Insert Dim_Date.Outputs[Output errori destinazione OLE DB]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Output errori destinazione OLE DB"
-                  synchronousInputId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
+                  synchronousInputId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      lineageId="Package\Load Dim_Date\Insert Dim_Date.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      refId="Package\Load Dim_Date\Insert Dim_Date.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Dim_Date\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      lineageId="Package\Load Dim_Date\Insert Dim_Date.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1189,12 +1189,12 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Dim_Date\Origine file flat"
+              refId="Package\Load Dim_Date\Read DimDate CSV"
               componentClassID="Microsoft.FlatFileSource"
               contactInfo="Origine file flat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;1"
               description="Origine file flat"
               localeId="2070"
-              name="Origine file flat"
+              name="Read DimDate CSV"
               usesDispositions="true"
               version="1">
               <properties>
@@ -1209,23 +1209,23 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Dim_Date\Origine file flat.Connections[FlatFileConnection]"
+                  refId="Package\Load Dim_Date\Read DimDate CSV.Connections[FlatFileConnection]"
                   connectionManagerID="Package.ConnectionManagers[CSV_DimDate]"
                   connectionManagerRefId="Package.ConnectionManagers[CSV_DimDate]"
                   name="FlatFileConnection" />
               </connections>
               <outputs>
                 <output
-                  refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat]"
+                  refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat]"
                   name="Output origine file flat">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[PK_Date]"
                       dataType="dbDate"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[PK_Date]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[PK_Date]"
                       name="PK_Date"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1240,14 +1240,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Season]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Season]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Season]"
                       length="15"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Season]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Season]"
                       name="Season"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1262,12 +1262,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DateKey]"
                       dataType="i4"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DateKey]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DateKey]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[DateKey]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DateKey]"
                       name="DateKey"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1282,14 +1282,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsMonthEnd]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
                       length="10"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsMonthEnd]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsMonthEnd]"
                       name="IsMonthEnd"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1304,14 +1304,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsWeekend]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
                       length="10"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[IsWeekend]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[IsWeekend]"
                       name="IsWeekend"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1326,14 +1326,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DayOfWeekName]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
                       length="15"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[DayOfWeekName]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[DayOfWeekName]"
                       name="DayOfWeekName"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1348,14 +1348,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[MonthName]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[MonthName]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[MonthName]"
                       length="15"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[MonthName]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[MonthName]"
                       name="MonthName"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1370,12 +1370,12 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Year(yyyy)]"
                       dataType="ui2"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Year(yyyy)]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Year(yyyy)]"
                       name="Year(yyyy)"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1390,14 +1390,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Month]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Month]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Month]"
                       name="Day_Of_Month"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1412,14 +1412,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Week]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Day_Of_Week]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Day_Of_Week]"
                       name="Day_Of_Week"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1434,14 +1434,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Month_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Month_Of_Year]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Month_Of_Year]"
                       name="Month_Of_Year"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1456,14 +1456,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Quarter_Of_Year]"
                       name="Quarter_Of_Year"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1478,14 +1478,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[Half_Year_Of_Year]"
                       name="Half_Year_Of_Year"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1500,14 +1500,14 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
+                      externalMetadataColumnId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
                       length="50"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].Columns[ISO_8601_Week_Of_Year]"
                       name="ISO_8601_Week_Of_Year"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -1525,456 +1525,456 @@
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[PK_Date]"
                       dataType="dbDate"
                       name="PK_Date" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Date_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Date_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Date_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Half_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Half_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Half_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Half_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Trimester]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Trimester" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Trimester_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Trimester_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Week]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Week" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Week_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Week_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Half_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Half_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Half_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Trimester" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Trimester_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Trimester_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Quarter" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Quarter_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Quarter_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Month" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Month_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Month_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Ten_Days" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Ten_Days_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Ten_Days_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Day_Of_Week" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Day_Of_Week_Name]"
                       dataType="wstr"
                       length="50"
                       name="Day_Of_Week_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Week_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Week_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Week_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Half_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Half_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Trimester" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Trimester_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Trimester_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Quarter" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Quarter_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Quarter_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Month" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Ten_Days_Of_Month_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Ten_Days_Of_Month_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Half_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Half_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Half_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Trimester" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Trimester_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Trimester_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Quarter" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Month_Of_Quarter_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Month_Of_Quarter_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter_Of_Half_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Quarter_Of_Half_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Quarter_Of_Half_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Trimester_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Trimester_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Trimester_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Half_Year_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Half_Year_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="Half_Year_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Week" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Week_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day_Of_Week" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Day_Of_Week_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Day_Of_Week_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Week_Of_Year" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year_Name]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[ISO_8601_Week_Of_Year_Name]"
                       codePage="1252"
                       dataType="str"
                       length="50"
                       name="ISO_8601_Week_Of_Year_Name" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Year(yyyy)]"
                       dataType="ui2"
                       name="Year(yyyy)" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[MonthName]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[MonthName]"
                       codePage="1252"
                       dataType="str"
                       length="15"
                       name="MonthName" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[DayOfWeekName]"
                       codePage="1252"
                       dataType="str"
                       length="15"
                       name="DayOfWeekName" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[IsWeekend]"
                       codePage="1252"
                       dataType="str"
                       length="10"
                       name="IsWeekend" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[IsMonthEnd]"
                       codePage="1252"
                       dataType="str"
                       length="10"
                       name="IsMonthEnd" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[DateKey]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[DateKey]"
                       dataType="i4"
                       name="DateKey" />
                     <externalMetadataColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat].ExternalColumns[Season]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat].ExternalColumns[Season]"
                       codePage="1252"
                       dataType="str"
                       length="15"
@@ -1982,27 +1982,27 @@
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat]"
+                  refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat]"
                   isErrorOut="true"
                   name="Output errori origine file flat">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
                       codePage="1252"
                       dataType="text"
                       description="Colonna di output degli errori per l'origine file flat"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[Colonna di output degli errori per l'origine file flat]"
                       name="Colonna di output degli errori per l'origine file flat" />
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorCode]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                      refId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Dim_Date\Origine file flat.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
+                      lineageId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output errori origine file flat].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -2014,9 +2014,9 @@
           <paths>
             <path
               refId="Package\Load Dim_Date.Paths[Output origine file flat]"
-              endId="Package\Load Dim_Date\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+              endId="Package\Load Dim_Date\Insert Dim_Date.Inputs[Input destinazione OLE DB]"
               name="Output origine file flat"
-              startId="Package\Load Dim_Date\Origine file flat.Outputs[Output origine file flat]" />
+              startId="Package\Load Dim_Date\Read DimDate CSV.Outputs[Output origine file flat]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -2097,7 +2097,7 @@
     design-time-name="Package\Is Dim_Date Empty?">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="151.2,41.6"
           Id="Package\Is Dim_Date Empty?\Origine OLE DB"
@@ -2125,7 +2125,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -2145,27 +2147,27 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="148,41.6"
-          Id="Package\Load Dim_Date\Origine file flat"
-          TopLeft="142.999997869134,70.9999989420176" />
+          Size="168,41.6"
+          Id="Package\Load Dim_Date\Read DimDate CSV"
+          TopLeft="134.499997951091,70.9999989420176" />
         <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Load Dim_Date\Destinazione OLE DB"
-          TopLeft="131.999998033047,199.999997019768" />
+          Size="156,41.6"
+          Id="Package\Load Dim_Date\Insert Dim_Date"
+          TopLeft="140.499997951091,199.999997019768" />
         <EdgeLayout
           Id="Package\Load Dim_Date.Paths[Output origine file flat]"
-          TopLeft="218.69999795109,112.599998942018">
+          TopLeft="218.499997951091,112.599998942018">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,87.3999980777502"
+              EndConnector="0,87.3999980777504"
               Start="0,0"
-              End="0,79.8999980777502">
+              End="0,79.8999980777504">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,79.8999980777502" />
+                    End="0,79.8999980777504" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2178,7 +2180,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Dim_Date\Destinazione OLE DB">
+    design-time-name="Package\Load Dim_Date\Insert Dim_Date">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
