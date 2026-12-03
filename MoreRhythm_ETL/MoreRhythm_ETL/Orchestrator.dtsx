@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{E425A159-65E7-43C8-A354-4FCE271901DE}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{33FDA6E4-1532-4691-85AB-2262D6E50B7D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -35,13 +35,13 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Run StaginArea"
+      DTS:refId="Package\Run StagingArea"
       DTS:CreationName="Microsoft.ExecutePackageTask"
       DTS:Description="Attività Esegui pacchetto"
       DTS:DTSID="{D8F7C99A-ADCF-4905-B817-570220314967}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Run StaginArea"
+      DTS:ObjectName="Run StagingArea"
       DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -116,7 +116,7 @@
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
       DTS:DTSID="{BDDE0D26-E3CA-4438-AF9B-D26879FD447C}"
-      DTS:From="Package\Run StaginArea"
+      DTS:From="Package\Run StagingArea"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
       DTS:To="Package\RunLoadDimensions" />
@@ -150,25 +150,25 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\Run StaginArea"
-          TopLeft="350.714286460864,16.0588235153355" />
+          Size="170.4,41.6"
+          Id="Package\Run SetupDataMart"
+          TopLeft="112.857143097386,11.4705882252397" />
         <NodeLayout
-          Size="173.6,41.6"
-          Id="Package\RunLoadDimensions"
-          TopLeft="336.428572144739,97.8823528553788" />
+          Size="156.8,41.6"
+          Id="Package\Run StagingArea"
+          TopLeft="350.714286460864,16.0588235153355" />
         <NodeLayout
           Size="160,41.6"
           Id="Package\RunLoadDimDate"
           TopLeft="125.714285981898,100.176470500427" />
         <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\RunLoadDimensions"
+          TopLeft="336.428572144739,97.8823528553788" />
+        <NodeLayout
           Size="144,41.6"
           Id="Package\RunLoadFacts"
           TopLeft="347.142857881833,194.999999829075" />
-        <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Run SetupDataMart"
-          TopLeft="112.857143097386,11.4705882252397" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="201.885714539642,53.0705882252397">
@@ -193,7 +193,7 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="424.771429302802,57.6588235153355">
+          TopLeft="426.171429302801,57.6588235153355">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"

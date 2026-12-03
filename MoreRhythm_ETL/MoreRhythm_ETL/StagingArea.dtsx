@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="20"
-  DTS:VersionGUID="{EC7829FD-6A12-464D-8CFC-73333E729615}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{C00BF383-0D5B-4BAA-968A-FEBBF7F4A102}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -476,6 +476,7 @@
     <DTS:Executable
       DTS:refId="Package\Extract ECB Rates"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Attività Flusso di dati"
       DTS:DTSID="{41120E81-75FA-4D1B-A43D-3ED099D092C8}"
       DTS:ExecutableType="Microsoft.Pipeline"
