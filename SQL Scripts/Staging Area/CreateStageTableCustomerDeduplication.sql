@@ -17,6 +17,21 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Customer_Survivors')
 ELSE
     TRUNCATE TABLE [dbo].[Customer_Survivors];
 
+IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Customer_DuplicatesBetweenSources')
+    CREATE TABLE [dbo].[Customer_DuplicatesBetweenSources](
+        [number]               [numeric](10,0) NOT NULL,
+        [name]                 [varchar](55)   NULL,
+        [taxpayer_number]      [varchar](20)   NULL,
+        [address]              [varchar](55)   NULL,
+        [clity]                [varchar](43)   NULL,
+        [MasterCustomerNumber] [numeric](10,0) NOT NULL,
+        [MasterName]           [varchar](100)  NULL,
+        [MasterTaxpayerNumber] [varchar](20)   NULL,
+        [_Similarity]          [real]          NULL
+    );
+ELSE
+    TRUNCATE TABLE [dbo].[Customer_DuplicatesBetweenSources];
+
 IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Customer_DuplicatesInsideSource')
     CREATE TABLE [dbo].[Customer_DuplicatesInsideSource](
         [_key_in]          [int]           NULL,

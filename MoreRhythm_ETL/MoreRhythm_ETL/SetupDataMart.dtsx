@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package2"
   DTS:PackageType="5"
-  DTS:VersionBuild="6"
-  DTS:VersionGUID="{5552E5BE-E84A-403B-BCE5-28ADADCA0F59}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{350AD7F6-3BB4-4276-AD47-4CA3057070FA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -68,6 +68,7 @@
     <DTS:Executable
       DTS:refId="Package\Foreach DM Table Script"
       DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:DelayValidation="True"
       DTS:Description="Foreach Loop Container"
       DTS:DTSID="{9B1616E1-5F53-4500-A412-2AB43E69235D}"
       DTS:ExecutableType="STOCK:FOREACHLOOP"
