@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="26"
-  DTS:VersionGUID="{149FEBFF-CF94-4AD4-BAB0-2811533686FA}">
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{B7B19661-2E80-4573-A540-BDD28072B5B1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -8131,227 +8131,6 @@ FROM dbo.suplliers</property>
           version="1">
           <components>
             <component
-              refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB"
-              componentClassID="Microsoft.OLEDBDestination"
-              contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
-              description="Destinazione OLE DB"
-              name="Destinazione OLE DB"
-              usesDispositions="true"
-              version="4">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
-                  name="OpenRowset">[dbo].[Customer_DuplicatesBetweenSources]</property>
-                <property
-                  dataType="System.String"
-                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="Comando SQL da eseguire."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifica la modalità utilizzata per accedere al database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">3</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
-                  name="FastLoadKeepIdentity">false</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
-                  name="FastLoadKeepNulls">false</property>
-                <property
-                  dataType="System.String"
-                  description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
-                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
-                  name="FastLoadMaxInsertCommitSize">2147483647</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Connections[OleDbConnection]"
-                  connectionManagerID="{56DE286B-D40D-400A-9AB2-13965C50D9A1}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
-                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
-                  errorOrTruncationOperation="Inserimento"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="Input destinazione OLE DB">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[number]"
-                      cachedDataType="numeric"
-                      cachedName="number"
-                      cachedPrecision="10"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[number]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[number]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[name]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="55"
-                      cachedName="name"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[name]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[name]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[taxpayer_number]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="20"
-                      cachedName="taxpayer_number"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[taxpayer_number]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[taxpayer_number]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[address]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="55"
-                      cachedName="address"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[address]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[address]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[clity]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="43"
-                      cachedName="clity"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[clity]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[clity]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[MasterCustomerNumber]"
-                      cachedDataType="numeric"
-                      cachedName="MasterCustomerNumber"
-                      cachedPrecision="10"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterCustomerNumber]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterCustomerNumber]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[MasterName]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="100"
-                      cachedName="MasterName"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterName]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterName]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[MasterTaxpayerNumber]"
-                      cachedCodepage="1252"
-                      cachedDataType="str"
-                      cachedLength="20"
-                      cachedName="MasterTaxpayerNumber"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterTaxpayerNumber]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterTaxpayerNumber]" />
-                    <inputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].Columns[_Similarity]"
-                      cachedDataType="r4"
-                      cachedName="_Similarity"
-                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[_Similarity]"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[_Similarity]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[number]"
-                      dataType="numeric"
-                      name="number"
-                      precision="10" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[name]"
-                      codePage="1252"
-                      dataType="str"
-                      length="55"
-                      name="name" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[taxpayer_number]"
-                      codePage="1252"
-                      dataType="str"
-                      length="20"
-                      name="taxpayer_number" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[address]"
-                      codePage="1252"
-                      dataType="str"
-                      length="55"
-                      name="address" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[clity]"
-                      codePage="1252"
-                      dataType="str"
-                      length="43"
-                      name="clity" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterCustomerNumber]"
-                      dataType="numeric"
-                      name="MasterCustomerNumber"
-                      precision="10" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterName]"
-                      codePage="1252"
-                      dataType="str"
-                      length="100"
-                      name="MasterName" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[MasterTaxpayerNumber]"
-                      codePage="1252"
-                      dataType="str"
-                      length="20"
-                      name="MasterTaxpayerNumber" />
-                    <externalMetadataColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB].ExternalColumns[_Similarity]"
-                      dataType="r4"
-                      name="_Similarity" />
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="Output errori destinazione OLE DB"
-                  synchronousInputId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
               refId="Package\Fuzzy Deduplicate Customers\Fuzzy Group Customers"
               componentClassID="Microsoft.FuzzyGrouping"
               contactInfo="Raggruppamento fuzzy;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;3"
@@ -10627,6 +10406,227 @@ FROM dbo.suplliers</property>
               </outputs>
             </component>
             <component
+              refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destinazione OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;4"
+              description="Destinazione OLE DB"
+              name="Load DuplicateBetweenSources"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Numero di secondi prima del timeout di un comando. Il valore 0 indica nessun timeout."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowset">[dbo].[Customer_DuplicatesBetweenSources]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica la variabile contenente il nome dell'oggetto di database utilizzato per aprire un set di righe."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL da eseguire."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la tabella codici della colonna da utilizzare quando l'origine dati non rende disponibili informazioni sulla tabella codici."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forza l'utilizzo del valore della proprietà DefaultCodePage per la descrizione di dati di tipo carattere."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica la modalità utilizzata per accedere al database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se i valori specificati per le colonne Identity verranno copiati nella destinazione. Se false, i valori delle colonne Identity verranno generati automaticamente nella destinazione. Applicabile solo se è abilitato il caricamento rapido."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica se per le colonne con valori Null, tali valori verranno inseriti nella destinazione. Se false, per le colonne con valori Null verranno inseriti i valori predefiniti corrispondenti nella destinazione. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifica le opzioni da utilizzare con il caricamento rapido. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifica se vengono eseguiti commit durante l'inserimento dei dati. Il valore 0 indica che verrà eseguito un solo commit al termine dell'inserimento dei dati. Applicabile solo se è attivato il caricamento rapido."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Connections[OleDbConnection]"
+                  connectionManagerID="{56DE286B-D40D-400A-9AB2-13965C50D9A1}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="Connessione di run-time OLE DB utilizzata per accedere al database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB]"
+                  errorOrTruncationOperation="Inserimento"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Input destinazione OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[number]"
+                      cachedDataType="numeric"
+                      cachedName="number"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[number]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[number]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[name]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[taxpayer_number]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="taxpayer_number"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[taxpayer_number]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[taxpayer_number]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[address]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="address"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[address]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[address]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[clity]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="clity"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[clity]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[clity]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[MasterCustomerNumber]"
+                      cachedDataType="numeric"
+                      cachedName="MasterCustomerNumber"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterCustomerNumber]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterCustomerNumber]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[MasterName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="MasterName"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterName]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterName]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[MasterTaxpayerNumber]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="MasterTaxpayerNumber"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterTaxpayerNumber]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[MasterTaxpayerNumber]" />
+                    <inputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].Columns[_Similarity]"
+                      cachedDataType="r4"
+                      cachedName="_Similarity"
+                      externalMetadataColumnId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[_Similarity]"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer.Outputs[Output ricerca fuzzy].Columns[_Similarity]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[address]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[clity]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="clity" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterCustomerNumber]"
+                      dataType="numeric"
+                      name="MasterCustomerNumber"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="MasterName" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[MasterTaxpayerNumber]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="MasterTaxpayerNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB].ExternalColumns[_Similarity]"
+                      dataType="r4"
+                      name="_Similarity" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Outputs[Output errori destinazione OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Output errori destinazione OLE DB"
+                  synchronousInputId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Outputs[Output errori destinazione OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Outputs[Output errori destinazione OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
               refId="Package\Fuzzy Deduplicate Customers\Lookup Existing Dim_Customer"
               componentClassID="Microsoft.Lookup"
               contactInfo="Ricerca;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tutti i diritti sono riservati; http://www.microsoft.com/sql/support;6"
@@ -11991,7 +11991,7 @@ WHERE NOT EXISTS (
           <paths>
             <path
               refId="Package\Fuzzy Deduplicate Customers.Paths[DuplicateBetweenSources]"
-              endId="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB.Inputs[Input destinazione OLE DB]"
+              endId="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources.Inputs[Input destinazione OLE DB]"
               name="DuplicateBetweenSources"
               startId="Package\Fuzzy Deduplicate Customers\Split Between Sources.Outputs[DuplicateBetweenSources]" />
             <path
@@ -12990,41 +12990,29 @@ WHERE NOT EXISTS (
         <NodeLayout
           Size="180,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Read STG_Customers"
-          TopLeft="441.559998912215,44.9999993294478" />
+          TopLeft="417.809999266118,44.9999993294478" />
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Fuzzy Group Customers"
-          TopLeft="426.059998874962,367.249994527549" />
+          TopLeft="601.059996267259,392.562494150363" />
         <NodeLayout
           Size="217.6,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Split Survivors and Duplicates"
-          TopLeft="420.859998874962,484.249992784113" />
+          TopLeft="550.859996937811,496.312492604367" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output raggruppamento fuzzy]"
-          TopLeft="520.859998874962,408.849994527549">
+          TopLeft="695.226663269202,434.162494150363">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="8.80000000000007,75.3999982565642"
+              EndConnector="0,62.1499984540044"
               Start="0,0"
-              End="8.80000000000007,67.8999982565642">
+              End="0,54.6499984540044">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.6999991282821" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,33.6999991282821"
-                    Point2="0,37.6999991282821"
-                    Point3="4,37.6999991282821" />
-                  <mssgle:LineSegment
-                    End="4.80000000000007,37.6999991282821" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.80000000000007,37.6999991282821"
-                    Point2="8.80000000000007,37.6999991282821"
-                    Point3="8.80000000000007,41.6999991282821" />
-                  <mssgle:LineSegment
-                    End="8.80000000000007,67.8999982565642" />
+                    End="0,54.6499984540044" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13036,77 +13024,53 @@ WHERE NOT EXISTS (
         <NodeLayout
           Size="198.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Load Customer_Survivors"
-          TopLeft="566.359999567866,681.749989841133" />
+          TopLeft="36.3600074654816,741.749988947064" />
         <NodeLayout
           Size="203.2,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Load Customer_Duplicates"
-          TopLeft="312.460000573695,604.249990995973" />
+          TopLeft="551.209997016042,741.749988947064" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Duplicates]"
-          TopLeft="494.726665541629,525.849992784113">
+          TopLeft="656.234996976927,537.912492604367">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-80.6666649679343,78.3999982118605"
+              EndConnector="0,203.837496342697"
               Start="0,0"
-              End="-80.6666649679343,70.8999982118605">
+              End="0,196.337496342697">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.7033569411465" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.7033569411465"
-                    Point2="0,31.7033569411465"
-                    Point3="-4,31.7033569411465" />
-                  <mssgle:LineSegment
-                    End="-76.6666649679343,31.7033569411465" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-76.6666649679343,31.7033569411465"
-                    Point2="-80.6666649679343,31.7033569411465"
-                    Point3="-80.6666649679343,35.7033569411465" />
-                  <mssgle:LineSegment
-                    End="-80.6666649679343,70.8999982118605" />
+                    End="0,196.337496342697" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-63.5659106089672,36.7033569411465,46.46515625,11.609375"
+              BoundingBox="-23.232578125,92.3640606713483,46.46515625,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
           Size="224.8,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Lookup Existing Dim_Customer"
-          TopLeft="433.749996442348,137.49999795109" />
+          TopLeft="397.499996982515,123.749998155981" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output origine OLE DB]"
-          TopLeft="531.559998912215,86.5999993294478">
+          TopLeft="508.854998124316,86.5999993294478">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="14.5899975301326,50.8999986216426"
+              EndConnector="0,37.1499988265336"
               Start="0,0"
-              End="14.5899975301326,43.3999986216426">
+              End="0,29.6499988265336">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,21.4499993108213" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,21.4499993108213"
-                    Point2="0,25.4499993108213"
-                    Point3="4,25.4499993108213" />
-                  <mssgle:LineSegment
-                    End="10.5899975301326,25.4499993108213" />
-                  <mssgle:CubicBezierSegment
-                    Point1="10.5899975301326,25.4499993108213"
-                    Point2="14.5899975301326,25.4499993108213"
-                    Point3="14.5899975301326,29.4499993108213" />
-                  <mssgle:LineSegment
-                    End="14.5899975301326,43.3999986216426" />
+                    End="0,29.6499988265336" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13118,73 +13082,73 @@ WHERE NOT EXISTS (
         <NodeLayout
           Size="214.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer"
-          TopLeft="486.249995660037,222.499996684492" />
+          TopLeft="816.249990742653,222.499996684492" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output nessuna corrispondenza ricerca]"
-          TopLeft="546.149996442348,179.09999795109">
+          TopLeft="546.033330315848,165.349998155981">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="47.299999217689,43.3999987334013"
+              EndConnector="377.416660426805,57.1499985285103"
               Start="0,0"
-              End="47.299999217689,35.8999987334013">
+              End="377.416660426805,49.6499985285103">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,17.6999993667006" />
+                    End="0,19.1023315606416" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,17.6999993667006"
-                    Point2="0,21.6999993667006"
-                    Point3="4,21.6999993667006" />
+                    Point1="0,19.1023315606416"
+                    Point2="0,23.1023315606416"
+                    Point3="4,23.1023315606416" />
                   <mssgle:LineSegment
-                    End="43.299999217689,21.6999993667006" />
+                    End="373.416660426805,23.1023315606416" />
                   <mssgle:CubicBezierSegment
-                    Point1="43.299999217689,21.6999993667006"
-                    Point2="47.299999217689,21.6999993667006"
-                    Point3="47.299999217689,25.6999993667006" />
+                    Point1="373.416660426805,23.1023315606416"
+                    Point2="377.416660426805,23.1023315606416"
+                    Point3="377.416660426805,27.1023315606416" />
                   <mssgle:LineSegment
-                    End="47.299999217689,35.8999987334013" />
+                    End="377.416660426805,49.6499985285103" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-62.7858792974055,26.6999993667006,172.8717578125,11.609375"
+              BoundingBox="102.272451307153,28.1023315606416,172.8717578125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
           Size="182.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Split Between Sources"
-          TopLeft="682.499992735684,312.499995343387" />
+          TopLeft="882.499989755451,392.562494150363" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output ricerca fuzzy]"
-          TopLeft="593.449995660037,264.099996684492">
+          TopLeft="923.449990742654,264.099996684492">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="180.249997075647,48.3999986588955"
+              EndConnector="50.249999012798,128.462497465871"
               Start="0,0"
-              End="180.249997075647,40.8999986588955">
+              End="50.249999012798,120.962497465871">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.1999993294478" />
+                    End="0,60.2312487329356" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,20.1999993294478"
-                    Point2="0,24.1999993294478"
-                    Point3="4,24.1999993294478" />
+                    Point1="0,60.2312487329356"
+                    Point2="0,64.2312487329356"
+                    Point3="4,64.2312487329356" />
                   <mssgle:LineSegment
-                    End="176.249997075647,24.1999993294478" />
+                    End="46.249999012798,64.2312487329356" />
                   <mssgle:CubicBezierSegment
-                    Point1="176.249997075647,24.1999993294478"
-                    Point2="180.249997075647,24.1999993294478"
-                    Point3="180.249997075647,28.1999993294478" />
+                    Point1="46.249999012798,64.2312487329356"
+                    Point2="50.249999012798,64.2312487329356"
+                    Point3="50.249999012798,68.2312487329356" />
                   <mssgle:LineSegment
-                    End="180.249997075647,40.8999986588955" />
+                    End="50.249999012798,120.962497465871" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13194,183 +13158,147 @@ WHERE NOT EXISTS (
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB"
-          TopLeft="771.749993238598,426.24999364838" />
+          Size="225.6,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources"
+          TopLeft="880.499991618097,604.249990995973" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[DuplicateBetweenSources]"
-          TopLeft="773.699992735684,354.099995343387">
+          TopLeft="973.699989755451,434.162494150363">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="86.4500005029142,72.1499983049929"
+              EndConnector="19.6000018626454,170.08749684561"
               Start="0,0"
-              End="86.4500005029142,64.6499983049929">
+              End="19.6000018626454,162.58749684561">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,32.0749991524964" />
+                    End="0,81.0437484228052" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,32.0749991524964"
-                    Point2="0,36.0749991524964"
-                    Point3="4,36.0749991524964" />
+                    Point1="0,81.0437484228052"
+                    Point2="0,85.0437484228052"
+                    Point3="4,85.0437484228052" />
                   <mssgle:LineSegment
-                    End="82.4500005029142,36.0749991524964" />
+                    End="15.6000018626454,85.0437484228052" />
                   <mssgle:CubicBezierSegment
-                    Point1="82.4500005029142,36.0749991524964"
-                    Point2="86.4500005029142,36.0749991524964"
-                    Point3="86.4500005029142,40.0749991524964" />
+                    Point1="15.6000018626454,85.0437484228052"
+                    Point2="19.6000018626454,85.0437484228052"
+                    Point3="19.6000018626454,89.0437484228052" />
                   <mssgle:LineSegment
-                    End="86.4500005029142,64.6499983049929" />
+                    End="19.6000018626454,162.58749684561" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-14.0375778735429,41.0749991524964,114.52515625,11.609375"
+              BoundingBox="-47.4625771936773,90.0437484228052,114.52515625,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[NewToGroup]"
-          TopLeft="682.499992735684,333.299995343387">
+          TopLeft="882.499989755451,413.362494150363">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-66.8399938607217,54.7499991841614"
+              EndConnector="-91.8399934881926,0"
               Start="0,0"
-              End="-59.3399938607217,54.7499991841614">
+              End="-84.3399934881926,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="-29.4199969303609,0" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-29.4199969303609,0"
-                    Point2="-33.4199969303609,0"
-                    Point3="-33.4199969303609,4" />
-                  <mssgle:LineSegment
-                    End="-33.4199969303609,50.7499991841614" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-33.4199969303609,50.7499991841614"
-                    Point2="-33.4199969303609,54.7499991841614"
-                    Point3="-37.4199969303609,54.7499991841614" />
-                  <mssgle:LineSegment
-                    End="-59.3399938607217,54.7499991841614" />
+                    End="-84.3399934881926,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-62.6209734928609,-17.4140625,58.401953125,11.4140625"
+              BoundingBox="-71.3709733065963,5,58.401953125,11.4140625"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
           Size="166.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Union All Survivors"
-          TopLeft="599.249995287508,577.499991394579" />
+          TopLeft="51.7500034458934,500.062492548488" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Survivors]"
-          TopLeft="564.593332208296,525.849992784113">
+          TopLeft="550.859996937811,518.987492576428">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="117.856663079212,51.6499986104667"
+              EndConnector="-332.709993491918,0"
               Start="0,0"
-              End="117.856663079212,44.1499986104667">
+              End="-325.209993491918,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.8862038176632" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.8862038176632"
-                    Point2="0,20.8862038176632"
-                    Point3="4,20.8862038176632" />
-                  <mssgle:LineSegment
-                    End="113.856663079212,20.8862038176632" />
-                  <mssgle:CubicBezierSegment
-                    Point1="113.856663079212,20.8862038176632"
-                    Point2="117.856663079212,20.8862038176632"
-                    Point3="117.856663079212,24.8862038176632" />
-                  <mssgle:LineSegment
-                    End="117.856663079212,44.1499986104667" />
+                    End="-325.209993491918,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="37.9650893521061,25.8862038176632,41.926484375,9.5537109375"
+              BoundingBox="-183.568238933459,5,41.926484375,9.5537109375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output corrispondenza ricerca]"
-          TopLeft="582.283329775681,179.09999795109">
+          TopLeft="473.766663649182,165.349998155981">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="126.566665511827,398.399993443489"
+              EndConnector="-338.816660203288,334.712494392507"
               Start="0,0"
-              End="126.566665511827,390.899993443489">
+              End="-338.816660203288,327.212494392507">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,194.590750957058" />
+                    End="0,131.3042733516" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,194.590750957058"
-                    Point2="0,198.590750957058"
-                    Point3="4,198.590750957058" />
+                    Point1="0,131.3042733516"
+                    Point2="0,135.3042733516"
+                    Point3="-4,135.3042733516" />
                   <mssgle:LineSegment
-                    End="122.566665511827,198.590750957058" />
+                    End="-334.816660203288,135.3042733516" />
                   <mssgle:CubicBezierSegment
-                    Point1="122.566665511827,198.590750957058"
-                    Point2="126.566665511827,198.590750957058"
-                    Point3="126.566665511827,202.590750957058" />
+                    Point1="-334.816660203288,135.3042733516"
+                    Point2="-338.816660203288,135.3042733516"
+                    Point3="-338.816660203288,139.3042733516" />
                   <mssgle:LineSegment
-                    End="126.566665511827,390.899993443489" />
+                    End="-338.816660203288,327.212494392507" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-3.50254615033663,203.590750957058,133.5717578125,11.609375"
+              BoundingBox="-236.194209007894,140.3042733516,133.5717578125,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Unione input multipli Output 1]"
-          TopLeft="682.449995287508,619.099991394579">
+          TopLeft="135.255005455687,541.662492548488">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-16.8899957196415,62.6499984465539"
+              EndConnector="0,200.087496398576"
               Start="0,0"
-              End="-16.8899957196415,55.1499984465539">
+              End="0,192.587496398576">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.324999223277" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,27.324999223277"
-                    Point2="0,31.324999223277"
-                    Point3="-4,31.324999223277" />
-                  <mssgle:LineSegment
-                    End="-12.8899957196415,31.324999223277" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-12.8899957196415,31.324999223277"
-                    Point2="-16.8899957196415,31.324999223277"
-                    Point3="-16.8899957196415,35.324999223277" />
-                  <mssgle:LineSegment
-                    End="-16.8899957196415,55.1499984465539" />
+                    End="0,192.587496398576" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -13453,7 +13381,7 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Fuzzy Deduplicate Customers\Destinazione OLE DB">
+    design-time-name="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
