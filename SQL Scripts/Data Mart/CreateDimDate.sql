@@ -23,6 +23,6 @@ BEGIN
          [DayOfMonth], [IsMonthEnd], [WeekNumberOfYear], [MonthNumber], [MonthName],
          [QuarterNumber], [HalfYearNumber], [Year], [Season])
     VALUES
-        (-1, NULL, NULL, 'Not Paid', 0, NULL, 0, NULL, NULL, 'Not Paid', NULL, NULL, NULL, 'Not Paid'),
-        (-2, NULL, NULL, 'Unknown',  0, NULL, 0, NULL, NULL, 'Unknown',  NULL, NULL, NULL, 'Unknown');
+        (-1, NULL, NULL, 'Not Paid', 'No', NULL, 'No', NULL, NULL, 'Not Paid', NULL, NULL, NULL, 'Not Paid'),
+        (-2, NULL, NULL, 'Unknown',  'No', NULL, 'No', NULL, NULL, 'Unknown',  NULL, NULL, NULL, 'Unknown');
 END;

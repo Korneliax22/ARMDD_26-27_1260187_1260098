@@ -13,5 +13,4 @@ IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'FactSalesDQP')
         [line_vat]              [numeric](19,6) NULL,
         [DQP]                   [nvarchar](150) NULL
     );
-ELSE
-    TRUNCATE TABLE [dbo].[FactSalesDQP];
+

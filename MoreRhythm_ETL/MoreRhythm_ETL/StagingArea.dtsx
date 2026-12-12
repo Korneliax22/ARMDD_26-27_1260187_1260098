@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="27"
-  DTS:VersionGUID="{B7B19661-2E80-4573-A540-BDD28072B5B1}">
+  DTS:VersionBuild="32"
+  DTS:VersionGUID="{1FDD0ABC-A759-4DE6-9182-6CFEAE0D4F03}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -447,6 +447,51 @@
         DTS:DataType="8"
         xml:space="preserve"></DTS:VariableValue>
     </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86747DAD-6DDA-47B6-8593-7BA068FBB824}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="WM_Customers">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{80940801-851D-4A36-BD2A-1866A35B8CB1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="WM_ECB">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{28B8CE5F-0B9F-4533-BCA7-689F0364240B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="WM_Employees">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{43546FBD-839B-4AC9-BC21-88773482C56F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="WM_Invoices">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A9E88990-FAC2-455D-964A-46C4A6B10314}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="WM_Suppliers">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1900</DTS:VariableValue>
+    </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
@@ -647,13 +692,13 @@
                       containsID="true"
                       dataType="System.String"
                       description="Specifica l'espressione. Questa versione dell'espressione utilizza gli identificatori di derivazione anziché i nomi di colonna."
-                      name="Expression">![ISNULL](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]}) &amp;&amp; [TRIM](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]}) != "" &amp;&amp; [UPPER]([TRIM](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]})) != "N/A" &amp;&amp; #{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[Date]} &gt;= (DT_DBDATE)"2000-01-01"</property>
+                      name="Expression">![ISNULL](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]}) &amp;&amp; [TRIM](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]}) != "" &amp;&amp; [UPPER]([TRIM](#{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[RawRate]})) != "N/A" &amp;&amp; #{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[Date]} &gt;= (DT_DBDATE)"2000-01-01" &amp;&amp; #{Package\Extract ECB Rates\UnPivot Currency Columns.Outputs[Output UnPivot].Columns[Date]} &gt;= (DT_DBDATE)@[User::WM_ECB]</property>
                     <property
                       containsID="true"
                       dataType="System.String"
                       description="Specifica la versione descrittiva dell'espressione. Questa versione dell'espressione utilizza i nomi di colonna."
                       expressionType="Notify"
-                      name="FriendlyExpression">!ISNULL(RawRate) &amp;&amp; TRIM(RawRate) != "" &amp;&amp; UPPER(TRIM(RawRate)) != "N/A" &amp;&amp; Date &gt;= (DT_DBDATE)"2000-01-01"</property>
+                      name="FriendlyExpression">!ISNULL(RawRate) &amp;&amp; TRIM(RawRate) != "" &amp;&amp; UPPER(TRIM(RawRate)) != "N/A" &amp;&amp; Date &gt;= (DT_DBDATE)"2000-01-01" &amp;&amp; Date &gt;= (DT_DBDATE)@[User::WM_ECB]</property>
                     <property
                       dataType="System.Int32"
                       description="Specifica la posizione della condizione nell'elenco delle condizioni valutate dalla trasformazione. L'ordine di valutazione è crescente, dal valore più basso al più alto."
@@ -3250,7 +3295,10 @@
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, name, taxpayer_number, phone, email, address, clity, zip_code, zone, [type], segment,
        create_date, create_time, last_update_date, last_update_time
-FROM dbo.customers</property>
+FROM dbo.customers
+WHERE create_date &gt;= ?
+   OR last_update_date &gt;= ?
+   OR (create_date IS NULL AND last_update_date IS NULL);</property>
                 <property
                   dataType="System.String"
                   description="Variabile che contiene il comando SQL da eseguire."
@@ -3271,7 +3319,7 @@ FROM dbo.customers</property>
                 <property
                   dataType="System.String"
                   description="Mapping tra i parametri nel comando SQL e le variabili."
-                  name="ParameterMapping"></property>
+                  name="ParameterMapping">"Parameter0:Input",{86747DAD-6DDA-47B6-8593-7BA068FBB824};"Parameter1:Input",{86747DAD-6DDA-47B6-8593-7BA068FBB824};</property>
               </properties>
               <connections>
                 <connection
@@ -3676,7 +3724,10 @@ FROM dbo.customers</property>
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, code, name, [group], departament, email, chief,
        create_date, create_time, last_update_date, last_update_time
-FROM dbo.employees</property>
+FROM dbo.employees
+WHERE create_date &gt;= ?
+   OR last_update_date &gt;= ?
+   OR (create_date IS NULL AND last_update_date IS NULL);</property>
                 <property
                   dataType="System.String"
                   description="Variabile che contiene il comando SQL da eseguire."
@@ -3697,7 +3748,7 @@ FROM dbo.employees</property>
                 <property
                   dataType="System.String"
                   description="Mapping tra i parametri nel comando SQL e le variabili."
-                  name="ParameterMapping"></property>
+                  name="ParameterMapping">"Parameter0:Input",{28B8CE5F-0B9F-4533-BCA7-689F0364240B};"Parameter1:Input",{28B8CE5F-0B9F-4533-BCA7-689F0364240B};</property>
               </properties>
               <connections>
                 <connection
@@ -4242,9 +4293,20 @@ FROM dbo.employees</property>
                   dataType="System.String"
                   description="Comando SQL da eseguire."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT invoice_line_stamp_id, invoice_stamp_id, product, quantity, unit_price, line_total, line_vat,
-       create_date, create_time, last_update_date, last_update_time
-FROM dbo.invoices_lines</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT l.invoice_line_stamp_id, l.invoice_stamp_id, l.product, l.quantity,
+       l.unit_price, l.line_total, l.line_vat,
+       l.create_date, l.create_time, l.last_update_date, l.last_update_time
+FROM dbo.invoices_lines l
+INNER JOIN dbo.invoices i ON i.invoice_stamp_id = l.invoice_stamp_id
+WHERE i.create_date &gt;= ?
+   OR i.last_update_date &gt;= ?
+   OR (i.create_date IS NULL AND i.last_update_date IS NULL)
+   OR EXISTS (
+       SELECT 1
+       FROM dbo.invoices_lines l2
+       WHERE l2.invoice_stamp_id = l.invoice_stamp_id
+         AND (l2.create_date &gt;= ? OR l2.last_update_date &gt;= ?)
+   );</property>
                 <property
                   dataType="System.String"
                   description="Variabile che contiene il comando SQL da eseguire."
@@ -4265,7 +4327,7 @@ FROM dbo.invoices_lines</property>
                 <property
                   dataType="System.String"
                   description="Mapping tra i parametri nel comando SQL e le variabili."
-                  name="ParameterMapping"></property>
+                  name="ParameterMapping">"Parameter0:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter1:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter2:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter3:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};</property>
               </properties>
               <connections>
                 <connection
@@ -4578,10 +4640,19 @@ FROM dbo.invoices_lines</property>
                   dataType="System.String"
                   description="Comando SQL da eseguire."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT invoice_stamp_id, invoice_date, customer, employee, payment_date, currency,
-       products_total, shipping_cost, total_for_vat, vat_value, final_total,
-       create_date, create_time, last_update_date, last_update_time
-FROM dbo.invoices</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT i.invoice_stamp_id, i.invoice_date, i.customer, i.employee, i.payment_date, i.currency,
+       i.products_total, i.shipping_cost, i.total_for_vat, i.vat_value, i.final_total,
+       i.create_date, i.create_time, i.last_update_date, i.last_update_time
+FROM dbo.invoices i
+WHERE i.create_date &gt;= ?
+   OR i.last_update_date &gt;= ?
+   OR (i.create_date IS NULL AND i.last_update_date IS NULL)
+   OR EXISTS (
+       SELECT 1
+       FROM dbo.invoices_lines l
+       WHERE l.invoice_stamp_id = i.invoice_stamp_id
+         AND (l.create_date &gt;= ? OR l.last_update_date &gt;= ?)
+   );</property>
                 <property
                   dataType="System.String"
                   description="Variabile che contiene il comando SQL da eseguire."
@@ -4602,7 +4673,7 @@ FROM dbo.invoices</property>
                 <property
                   dataType="System.String"
                   description="Mapping tra i parametri nel comando SQL e le variabili."
-                  name="ParameterMapping"></property>
+                  name="ParameterMapping">"Parameter0:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter1:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter2:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};"Parameter3:Input",{43546FBD-839B-4AC9-BC21-88773482C56F};</property>
               </properties>
               <connections>
                 <connection
@@ -7160,7 +7231,7 @@ FROM dbo.products</property>
                       refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].Columns[name]"
                       cachedCodepage="1252"
                       cachedDataType="str"
-                      cachedLength="30"
+                      cachedLength="55"
                       cachedName="name"
                       externalMetadataColumnId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[name]"
                       lineageId="Package\Extract OLTP to Staging\Suppliers.Outputs[Output origine OLE DB].Columns[name]" />
@@ -7252,24 +7323,6 @@ FROM dbo.products</property>
                       length="55"
                       name="name" />
                     <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[phone]"
-                      codePage="1252"
-                      dataType="str"
-                      length="60"
-                      name="phone" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[contact]"
-                      codePage="1252"
-                      dataType="str"
-                      length="30"
-                      name="contact" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[address]"
-                      codePage="1252"
-                      dataType="str"
-                      length="55"
-                      name="address" />
-                    <externalMetadataColumn
                       refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[city]"
                       codePage="1252"
                       dataType="str"
@@ -7299,34 +7352,11 @@ FROM dbo.products</property>
                       length="20"
                       name="type" />
                     <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[days_pay_invoices]"
-                      dataType="numeric"
-                      name="days_pay_invoices"
-                      precision="3" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[contact_position]"
-                      codePage="1252"
-                      dataType="str"
-                      length="15"
-                      name="contact_position" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[email]"
-                      codePage="1252"
-                      dataType="str"
-                      length="45"
-                      name="email" />
-                    <externalMetadataColumn
                       refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[nationality]"
                       codePage="1252"
                       dataType="str"
                       length="20"
                       name="nationality" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[mobile]"
-                      codePage="1252"
-                      dataType="str"
-                      length="45"
-                      name="mobile" />
                     <externalMetadataColumn
                       refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[create_date]"
                       dataType="dbDate"
@@ -7345,18 +7375,6 @@ FROM dbo.products</property>
                       dataType="dbTime2"
                       name="last_update_time"
                       scale="7" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[SourceCreateDateTime]"
-                      dataType="dbTimeStamp2"
-                      name="SourceCreateDateTime" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[SourceLastUpdateDateTime]"
-                      dataType="dbTimeStamp2"
-                      name="SourceLastUpdateDateTime" />
-                    <externalMetadataColumn
-                      refId="Package\Extract OLTP to Staging\STG_Suppliers.Inputs[Input destinazione OLE DB].ExternalColumns[ExtractionDateTime]"
-                      dataType="dbTimeStamp2"
-                      name="ExtractionDateTime" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -7545,7 +7563,10 @@ FROM dbo.products</property>
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT number, name, taxpayer_number, city, zip_code, zone, [type], nationality,
        create_date, create_time, last_update_date, last_update_time
-FROM dbo.suplliers</property>
+FROM dbo.suplliers
+WHERE create_date &gt;= ?
+   OR last_update_date &gt;= ?
+   OR (create_date IS NULL AND last_update_date IS NULL);</property>
                 <property
                   dataType="System.String"
                   description="Variabile che contiene il comando SQL da eseguire."
@@ -7566,7 +7587,7 @@ FROM dbo.suplliers</property>
                 <property
                   dataType="System.String"
                   description="Mapping tra i parametri nel comando SQL e le variabili."
-                  name="ParameterMapping"></property>
+                  name="ParameterMapping">"Parameter0:Input",{A9E88990-FAC2-455D-964A-46C4A6B10314};"Parameter1:Input",{A9E88990-FAC2-455D-964A-46C4A6B10314};</property>
               </properties>
               <connections>
                 <connection
@@ -7598,7 +7619,7 @@ FROM dbo.suplliers</property>
                       errorOrTruncationOperation="Conversione"
                       errorRowDisposition="FailComponent"
                       externalMetadataColumnId="Package\Extract OLTP to Staging\Suppliers.Outputs[Output origine OLE DB].ExternalColumns[name]"
-                      length="30"
+                      length="55"
                       lineageId="Package\Extract OLTP to Staging\Suppliers.Outputs[Output origine OLE DB].Columns[name]"
                       name="name"
                       truncationRowDisposition="FailComponent" />
@@ -12058,7 +12079,42 @@ WHERE NOT EXISTS (
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{56DE286B-D40D-400A-9AB2-13965C50D9A1}"
-          SQLTask:SqlStatementSource="-- 1) Duplicati tra run diversi (nuovo cliente in STG vs cliente già in Dim_Customer)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    d.number,&#xA;    d.MasterCustomerNumber,&#xA;    CASE&#xA;        WHEN NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;             AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(d.MasterTaxpayerNumber))&#xA;        THEN 'EXACT_NIF'&#xA;        ELSE 'FUZZY_LOOKUP'&#xA;    END,&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_DuplicatesBetweenSources d&#xA;WHERE d.number &lt;&gt; d.MasterCustomerNumber&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 FROM dbo.Customer_Mapping m&#xA;      WHERE m.OriginalCustomerNumber = d.number&#xA;  );&#xA;&#xA;-- 2) Duplicati interni al batch corrente (da Fuzzy Grouping)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    d.number,&#xA;    s.number,&#xA;    CASE&#xA;        WHEN NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;             AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(s.taxpayer_number))&#xA;        THEN 'EXACT_NIF'&#xA;        ELSE 'FUZZY_GROUPING'&#xA;    END,&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_DuplicatesInsideSource d&#xA;JOIN dbo.Customer_Survivors s ON d._key_out = s._key_in&#xA;WHERE d.number &lt;&gt; s.number&#xA;  AND (&#xA;      (NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;       AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(s.taxpayer_number)))&#xA;      OR d._Similarity &gt;= 0.80&#xA;  )&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 FROM dbo.Customer_Mapping m&#xA;      WHERE m.OriginalCustomerNumber = d.number&#xA;  );&#xA;&#xA;-- 3) Riporta in Customer_Survivors i falsi positivi sotto soglia 0.80 (es. filiali diverse MaisRitmo)&#xA;INSERT INTO dbo.Customer_Survivors (number, name, taxpayer_number, email, phone, address, clity, zip_code, zone, [type], segment)&#xA;SELECT c.number, c.name, c.taxpayer_number, c.email, c.phone, c.address, c.clity, c.zip_code, c.zone, c.[type], c.segment&#xA;FROM dbo.Customer_DuplicatesInsideSource d&#xA;JOIN dbo.STG_Customers c ON c.number = d.number&#xA;WHERE NOT EXISTS (SELECT 1 FROM dbo.Customer_Mapping m WHERE m.OriginalCustomerNumber = d.number)&#xA;  AND NOT EXISTS (SELECT 1 FROM dbo.Customer_Survivors s WHERE s.number = d.number);&#xA;&#xA;-- 4) Righe SELF per i survivor (così LoadFacts può fare Lookup diretto su Customer_Mapping)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    s.number,&#xA;    s.number,&#xA;    'SELF',&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_Survivors s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dbo.Customer_Mapping m&#xA;    WHERE m.OriginalCustomerNumber = s.number&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="-- 1) Duplicati tra run diversi (nuovo cliente in STG vs cliente già in Dim_Customer)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    d.number,&#xA;    d.MasterCustomerNumber,&#xA;    CASE&#xA;        WHEN NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;             AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(d.MasterTaxpayerNumber))&#xA;        THEN 'EXACT_NIF'&#xA;        ELSE 'FUZZY_LOOKUP'&#xA;    END,&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_DuplicatesBetweenSources d&#xA;WHERE d.number &lt;&gt; d.MasterCustomerNumber&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 FROM dbo.Customer_Mapping m&#xA;      WHERE m.OriginalCustomerNumber = d.number&#xA;  );&#xA;&#xA;-- 2) Duplicati interni al batch corrente (da Fuzzy Grouping)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    d.number,&#xA;    s.number,&#xA;    CASE&#xA;        WHEN NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;             AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(s.taxpayer_number))&#xA;        THEN 'EXACT_NIF'&#xA;        ELSE 'FUZZY_GROUPING'&#xA;    END,&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_DuplicatesInsideSource d&#xA;JOIN dbo.Customer_Survivors s ON d._key_out = s._key_in&#xA;WHERE d.number &lt;&gt; s.number&#xA;  AND (&#xA;      (NULLIF(LTRIM(RTRIM(d.taxpayer_number)), '') IS NOT NULL&#xA;       AND LTRIM(RTRIM(d.taxpayer_number)) = LTRIM(RTRIM(s.taxpayer_number)))&#xA;      OR d._Similarity &gt;= 0.80&#xA;  )&#xA;  AND NOT EXISTS (&#xA;      SELECT 1 FROM dbo.Customer_Mapping m&#xA;      WHERE m.OriginalCustomerNumber = d.number&#xA;  );&#xA;&#xA;-- 3) Riporta in Customer_Survivors i falsi positivi sotto soglia 0.80 (es. filiali diverse MaisRitmo)&#xA;INSERT INTO dbo.Customer_Survivors (number, name, taxpayer_number, email, phone, address, clity, zip_code, zone, [type], segment)&#xA;SELECT c.number, c.name, c.taxpayer_number, c.email, c.phone, c.address, c.clity, c.zip_code, c.zone, c.[type], c.segment&#xA;FROM dbo.Customer_DuplicatesInsideSource d&#xA;JOIN dbo.STG_Customers c ON c.number = d.number&#xA;WHERE NOT EXISTS (SELECT 1 FROM dbo.Customer_Mapping m WHERE m.OriginalCustomerNumber = d.number)&#xA;  AND NOT EXISTS (SELECT 1 FROM dbo.Customer_Survivors s WHERE s.number = d.number);&#xA;&#xA;-- 4) Righe SELF per i survivor (così LoadFacts può fare Lookup diretto su Customer_Mapping)&#xA;INSERT INTO dbo.Customer_Mapping (OriginalCustomerNumber, MasterCustomerNumber, MatchMethod, DecisionDate)&#xA;SELECT DISTINCT&#xA;    s.number,&#xA;    s.number,&#xA;    'SELF',&#xA;    SYSDATETIME()&#xA;FROM dbo.Customer_Survivors s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dbo.Customer_Mapping m&#xA;    WHERE m.OriginalCustomerNumber = s.number&#xA;);&#xA;&#xA;DELETE FROM dbo.FactSalesDQP&#xA;WHERE invoice_line_stamp_id IN (SELECT invoice_line_stamp_id FROM dbo.STG_InvoiceLines);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Read ETL_Watermark"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{96FE7E1C-526D-40C0-B069-9B46DA604A24}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Read ETL_Watermark"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{56DE286B-D40D-400A-9AB2-13965C50D9A1}"
+          SQLTask:SqlStatementSource="SELECT&#xA;    CAST(COALESCE(MAX(CASE WHEN SourceTableName = 'invoices'  THEN LastExtractedDateTime END), '1900-01-01') AS DATETIME) AS WM_Invoices,&#xA;    CAST(COALESCE(MAX(CASE WHEN SourceTableName = 'customers' THEN LastExtractedDateTime END), '1900-01-01') AS DATETIME) AS WM_Customers,&#xA;    CAST(COALESCE(MAX(CASE WHEN SourceTableName = 'employees' THEN LastExtractedDateTime END), '1900-01-01') AS DATETIME) AS WM_Employees,&#xA;    CAST(COALESCE(MAX(CASE WHEN SourceTableName = 'suplliers' THEN LastExtractedDateTime END), '1900-01-01') AS DATETIME) AS WM_Suppliers,&#xA;    CAST(COALESCE(MAX(CASE WHEN SourceTableName = 'ecb_csv'   THEN LastExtractedDateTime END), '1900-01-01') AS DATETIME) AS WM_ECB&#xA;FROM dbo.ETL_Watermark;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="WM_Invoices"
+            SQLTask:DtsVariableName="User::WM_Invoices" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="WM_Customers"
+            SQLTask:DtsVariableName="User::WM_Customers" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="WM_Employees"
+            SQLTask:DtsVariableName="User::WM_Employees" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="WM_Suppliers"
+            SQLTask:DtsVariableName="User::WM_Suppliers" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="WM_ECB"
+            SQLTask:DtsVariableName="User::WM_ECB" />
+        </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -12092,11 +12148,11 @@ WHERE NOT EXISTS (
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
-      DTS:DTSID="{F8C7B591-B11A-4B03-AD79-F5E912347786}"
+      DTS:DTSID="{BA0AB53E-5F3F-4C0A-B473-24CFACB417A5}"
       DTS:From="Package\Foreach SA Table Script"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
-      DTS:To="Package\Extract OLTP to Staging" />
+      DTS:To="Package\Read ETL_Watermark" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
@@ -12129,6 +12185,14 @@ WHERE NOT EXISTS (
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
       DTS:To="Package\Populate Customer_Mapping" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{4B2A0657-4498-407A-ACD8-C63F87081654}"
+      DTS:From="Package\Read ETL_Watermark"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Extract OLTP to Staging" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -12147,6 +12211,14 @@ WHERE NOT EXISTS (
           Id="Package\Create Staging Area Database"
           TopLeft="93.5714287706175,35.9411764390845" />
         <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Extract ECB Rates"
+          TopLeft="213.77142886641,567.435293696703" />
+        <NodeLayout
+          Size="190.4,41.6"
+          Id="Package\Extract OLTP to Staging"
+          TopLeft="209.285714731228,481.023529066563" />
+        <NodeLayout
           Size="160.8,41.6"
           Id="Package\Foreach SA Table Script\Execute SA Script"
           TopLeft="71.2285717402794,20.8823527756138" />
@@ -12157,6 +12229,18 @@ WHERE NOT EXISTS (
           Size="238.4,160.8"
           Id="Package\Foreach SA Table Script"
           TopLeft="101.314285875462,124.647058714271" />
+        <NodeLayout
+          Size="216,41.6"
+          Id="Package\Fuzzy Deduplicate Customers"
+          TopLeft="296.685714741872,737.764705368907" />
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\Populate Customer_Mapping"
+          TopLeft="312.057143054811,811.541175960494" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Seed EUR Base"
+          TopLeft="250.000000361885,660.729411261985" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="203.571428770618,77.5411764390845">
@@ -12191,61 +12275,15 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="190.4,41.6"
-          Id="Package\Extract OLTP to Staging"
-          TopLeft="214.285714741872,363.99999968094" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="220.514285875462,285.447058714271">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="88.9714288664103,78.5529409666688"
-              Start="0,0"
-              End="88.9714288664103,71.0529409666688">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,35.2764704833344" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,35.2764704833344"
-                    Point2="0,39.2764704833344"
-                    Point3="4,39.2764704833344" />
-                  <mssgle:LineSegment
-                    End="84.9714288664103,39.2764704833344" />
-                  <mssgle:CubicBezierSegment
-                    Point1="84.9714288664103,39.2764704833344"
-                    Point2="88.9714288664103,39.2764704833344"
-                    Point3="88.9714288664103,43.2764704833344" />
-                  <mssgle:LineSegment
-                    End="88.9714288664103,71.0529409666688" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="162.4,41.6"
-          Id="Package\Extract ECB Rates"
-          TopLeft="218.771428877054,450.411764311079" />
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Seed EUR Base"
-          TopLeft="255.000000372529,543.705881876362" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="309.485714741872,405.59999968094">
+          TopLeft="304.485714731228,522.623529066563">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-9.51428586481791,44.8117646301393"
+              EndConnector="-9.51428586481802,44.8117646301392"
               Start="0,0"
-              End="-9.51428586481791,37.3117646301393">
+              End="-9.51428586481802,37.3117646301392">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -12256,13 +12294,13 @@ WHERE NOT EXISTS (
                     Point2="0,22.4058823150696"
                     Point3="-4,22.4058823150696" />
                   <mssgle:LineSegment
-                    End="-5.51428586481791,22.4058823150696" />
+                    End="-5.51428586481802,22.4058823150696" />
                   <mssgle:CubicBezierSegment
-                    Point1="-5.51428586481791,22.4058823150696"
-                    Point2="-9.51428586481791,22.4058823150696"
-                    Point3="-9.51428586481791,26.4058823150696" />
+                    Point1="-5.51428586481802,22.4058823150696"
+                    Point2="-9.51428586481802,22.4058823150696"
+                    Point3="-9.51428586481802,26.4058823150696" />
                   <mssgle:LineSegment
-                    End="-9.51428586481791,37.3117646301393" />
+                    End="-9.51428586481802,37.3117646301392" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12273,7 +12311,7 @@ WHERE NOT EXISTS (
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="299.971428877054,492.011764311079">
+          TopLeft="294.97142886641,609.035293696702">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12305,13 +12343,9 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="216,41.6"
-          Id="Package\Fuzzy Deduplicate Customers"
-          TopLeft="301.685714752516,620.741175983284" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="329.800000372529,585.305881876362">
+          TopLeft="324.800000361885,702.329411261985">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12343,13 +12377,9 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="212.8,41.6"
-          Id="Package\Populate Customer_Mapping"
-          TopLeft="317.057143065455,694.517646574871" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="409.685714752516,662.341175983284">
+          TopLeft="404.685714741872,779.364705368907">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12381,36 +12411,36 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </Package>
-  <TaskHost
-    design-time-name="Package\Extract OLTP to Staging">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="106.4,41.6"
-          Id="Package\Extract OLTP to Staging\Zones"
-          TopLeft="29.9999995529651,41.9999993741513" />
-        <NodeLayout
-          Size="131.2,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Zones"
-          TopLeft="21.8000011771917,163.99999755621" />
+          Size="180.8,41.6"
+          Id="Package\Read ETL_Watermark"
+          TopLeft="250.514286067048,370.882352616084" />
         <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB]"
-          TopLeft="85.3000003650784,83.5999993741513">
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="220.514285875462,285.447058714271">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,80.3999981820584"
+              EndConnector="120.400000191586,85.4352939018126"
               Start="0,0"
-              End="0,72.8999981820584">
+              End="120.400000191586,77.9352939018126">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,72.8999981820584" />
+                    End="0,38.7176469509063" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.7176469509063"
+                    Point2="0,42.7176469509063"
+                    Point3="4,42.7176469509063" />
+                  <mssgle:LineSegment
+                    End="116.400000191586,42.7176469509063" />
+                  <mssgle:CubicBezierSegment
+                    Point1="116.400000191586,42.7176469509063"
+                    Point2="120.400000191586,42.7176469509063"
+                    Point3="120.400000191586,46.7176469509063" />
+                  <mssgle:LineSegment
+                    End="120.400000191586,77.9352939018126" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12419,14 +12449,251 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="340.914286067048,412.482352616084">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-36.4285713358195,68.5411764504796"
+              Start="0,0"
+              End="-36.4285713358195,61.0411764504796">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2705882252398" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.2705882252398"
+                    Point2="0,34.2705882252398"
+                    Point3="-4,34.2705882252398" />
+                  <mssgle:LineSegment
+                    End="-32.4285713358195,34.2705882252398" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-32.4285713358195,34.2705882252398"
+                    Point2="-36.4285713358195,34.2705882252398"
+                    Point3="-36.4285713358195,38.2705882252398" />
+                  <mssgle:LineSegment
+                    End="-36.4285713358195,61.0411764504796" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extract ECB Rates">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Extract ECB Rates\Filter Valid ECB Rates"
+          TopLeft="214.719996966124,269.999995976687" />
+        <NodeLayout
+          Size="203.2,41.6"
+          Id="Package\Extract ECB Rates\UnPivot Currency Columns"
+          TopLeft="202.719996966124,145.99999782443" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Extract ECB Rates\Load STG_ExcchangeRates"
+          TopLeft="201.519996966124,499.999992549419" />
+        <NodeLayout
+          Size="192.8,41.6"
+          Id="Package\Extract ECB Rates\Read ECB Historical CSV"
+          TopLeft="207.919996966124,44.9999993294477" />
+        <NodeLayout
+          Size="226.4,41.6"
+          Id="Package\Extract ECB Rates\Convert Rate and Currecy Code"
+          TopLeft="191.119996966124,378.99999435246" />
+        <EdgeLayout
+          Id="Package\Extract ECB Rates.Paths[Output UnPivot]"
+          TopLeft="304.319996966124,187.59999782443">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,82.3999981522561"
+              Start="0,0"
+              End="0,74.8999981522561">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.8999981522561" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract ECB Rates.Paths[Output origine file flat]"
+          TopLeft="304.319996966124,86.5999993294477">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.3999984949827"
+              Start="0,0"
+              End="0,51.8999984949827">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.8999984949827" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract ECB Rates.Paths[Output colonna derivata]"
+          TopLeft="304.319996966124,420.59999435246">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,79.3999981969595"
+              Start="0,0"
+              End="0,71.8999981969595">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,71.8999981969595" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract ECB Rates.Paths[Valid_Rates]"
+          TopLeft="304.319996966124,311.599995976687">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67.3999983757734"
+              Start="0,0"
+              End="0,59.8999983757734">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.8999983757734" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-26.58076171875,24.4187491878867,53.1615234375,11.0625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract ECB Rates\Load STG_ExcchangeRates">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract OLTP to Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\Extract OLTP to Staging\STG_InvoiceLine"
+          TopLeft="1551.40000117719,163.999997556209" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Employees"
+          TopLeft="977.800001177192,163.999997556209" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Categories"
+          TopLeft="213.000001177192,163.999997556209" />
+        <NodeLayout
+          Size="106.4,41.6"
+          Id="Package\Extract OLTP to Staging\Zones"
+          TopLeft="29.9999995529651,41.9999993741513" />
+        <NodeLayout
+          Size="146.4,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Suppliers"
+          TopLeft="786.600001177192,163.999997556209" />
+        <NodeLayout
+          Size="120.8,41.6"
+          Id="Package\Extract OLTP to Staging\Suppliers"
+          TopLeft="794.799999552965,41.9999993741513" />
+        <NodeLayout
+          Size="128,41.6"
+          Id="Package\Extract OLTP to Staging\Customers"
+          TopLeft="603.599999552965,41.9999993741513" />
+        <NodeLayout
+          Size="116,41.6"
+          Id="Package\Extract OLTP to Staging\Families"
+          TopLeft="412.399999552965,41.9999993741513" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\Extract OLTP to Staging\InvoiceLines"
+          TopLeft="1559.59999955297,41.9999993741513" />
+        <NodeLayout
+          Size="119.2,41.6"
+          Id="Package\Extract OLTP to Staging\Products"
+          TopLeft="1177.19999955296,41.9999993741513" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Customers"
+          TopLeft="595.400001177192,163.999997556209" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Products"
+          TopLeft="1169.00000117719,163.999997556209" />
+        <NodeLayout
+          Size="116.8,41.6"
+          Id="Package\Extract OLTP to Staging\Invoices"
+          TopLeft="1368.39999955297,41.9999993741513" />
+        <NodeLayout
+          Size="128.8,41.6"
+          Id="Package\Extract OLTP to Staging\Employees"
+          TopLeft="985.999999552965,41.9999993741513" />
+        <NodeLayout
+          Size="142.4,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Invoices"
+          TopLeft="1360.20000117719,163.999997556209" />
         <NodeLayout
           Size="128,41.6"
           Id="Package\Extract OLTP to Staging\Categories"
           TopLeft="221.199999552965,41.9999993741513" />
         <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Categories"
-          TopLeft="213.000001177192,163.999997556209" />
+          Size="141.6,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Families"
+          TopLeft="404.200001177192,163.999997556209" />
+        <NodeLayout
+          Size="131.2,41.6"
+          Id="Package\Extract OLTP to Staging\STG_Zones"
+          TopLeft="21.8000011771917,163.99999755621" />
         <EdgeLayout
           Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB1]"
           TopLeft="287.300000365078,83.5999993741513">
@@ -12449,17 +12716,31 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="116,41.6"
-          Id="Package\Extract OLTP to Staging\Families"
-          TopLeft="412.399999552965,41.9999993741513" />
-        <NodeLayout
-          Size="141.6,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Families"
-          TopLeft="404.200001177192,163.999997556209" />
         <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB2]"
-          TopLeft="472.700000365078,83.5999993741513">
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB]"
+          TopLeft="85.3000003650784,83.5999993741513">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.3999981820584"
+              Start="0,0"
+              End="0,72.8999981820584">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.8999981820584" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB8]"
+          TopLeft="1628.90000036508,83.5999993741513">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12479,134 +12760,6 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="128,41.6"
-          Id="Package\Extract OLTP to Staging\Customers"
-          TopLeft="603.599999552965,41.9999993741513" />
-        <NodeLayout
-          Size="152.8,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Customers"
-          TopLeft="595.400001177192,163.999997556209" />
-        <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB3]"
-          TopLeft="669.700000365078,83.5999993741513">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.399998182058"
-              Start="0,0"
-              End="0,72.899998182058">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.899998182058" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="120.8,41.6"
-          Id="Package\Extract OLTP to Staging\Suppliers"
-          TopLeft="794.799999552965,41.9999993741513" />
-        <NodeLayout
-          Size="146.4,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Suppliers"
-          TopLeft="786.600001177192,163.999997556209" />
-        <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB4]"
-          TopLeft="857.500000365078,83.5999993741513">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.399998182058"
-              Start="0,0"
-              End="0,72.899998182058">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.899998182058" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="128.8,41.6"
-          Id="Package\Extract OLTP to Staging\Employees"
-          TopLeft="985.999999552965,41.9999993741513" />
-        <NodeLayout
-          Size="153.6,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Employees"
-          TopLeft="977.800001177192,163.999997556209" />
-        <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB5]"
-          TopLeft="1052.50000036508,83.5999993741513">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.399998182058"
-              Start="0,0"
-              End="0,72.899998182058">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.899998182058" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="119.2,41.6"
-          Id="Package\Extract OLTP to Staging\Products"
-          TopLeft="1177.19999955296,41.9999993741513" />
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Products"
-          TopLeft="1169.00000117719,163.999997556209" />
-        <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB6]"
-          TopLeft="1238.90000036508,83.5999993741513">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.399998182058"
-              Start="0,0"
-              End="0,72.899998182058">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.899998182058" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="116.8,41.6"
-          Id="Package\Extract OLTP to Staging\Invoices"
-          TopLeft="1368.39999955297,41.9999993741513" />
-        <NodeLayout
-          Size="142.4,41.6"
-          Id="Package\Extract OLTP to Staging\STG_Invoices"
-          TopLeft="1360.20000117719,163.999997556209" />
         <EdgeLayout
           Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB7]"
           TopLeft="1429.10000036508,83.5999993741513">
@@ -12629,17 +12782,97 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="136.8,41.6"
-          Id="Package\Extract OLTP to Staging\InvoiceLines"
-          TopLeft="1559.59999955297,41.9999993741513" />
-        <NodeLayout
-          Size="156.8,41.6"
-          Id="Package\Extract OLTP to Staging\STG_InvoiceLine"
-          TopLeft="1551.40000117719,163.999997556209" />
         <EdgeLayout
-          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB8]"
-          TopLeft="1628.90000036508,83.5999993741513">
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB6]"
+          TopLeft="1238.90000036508,83.5999993741513">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.399998182058"
+              Start="0,0"
+              End="0,72.899998182058">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.899998182058" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB5]"
+          TopLeft="1052.50000036508,83.5999993741513">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.399998182058"
+              Start="0,0"
+              End="0,72.899998182058">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.899998182058" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB4]"
+          TopLeft="857.500000365078,83.5999993741513">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.399998182058"
+              Start="0,0"
+              End="0,72.899998182058">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.899998182058" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB3]"
+          TopLeft="669.700000365078,83.5999993741513">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.399998182058"
+              Start="0,0"
+              End="0,72.899998182058">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.899998182058" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Extract OLTP to Staging.Paths[Output origine OLE DB2]"
+          TopLeft="472.700000365078,83.5999993741513">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12663,15 +12896,7 @@ WHERE NOT EXISTS (
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Zones">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_Zones">
+    design-time-name="Package\Extract OLTP to Staging\STG_InvoiceLine">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12684,10 +12909,15 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Categories">
+    design-time-name="Package\Extract OLTP to Staging\STG_Employees">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -12705,49 +12935,7 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Families">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_Families">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Customers">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_Customers">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Suppliers">
+    design-time-name="Package\Extract OLTP to Staging\Zones">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12768,7 +12956,7 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Employees">
+    design-time-name="Package\Extract OLTP to Staging\Suppliers">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12776,15 +12964,26 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_Employees">
+    design-time-name="Package\Extract OLTP to Staging\Customers">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract OLTP to Staging\Families">
+    <Properties>
       <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract OLTP to Staging\InvoiceLines">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -12793,6 +12992,19 @@ WHERE NOT EXISTS (
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract OLTP to Staging\STG_Customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -12818,6 +13030,14 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
+    design-time-name="Package\Extract OLTP to Staging\Employees">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Extract OLTP to Staging\STG_Invoices">
     <Properties>
       <Property>
@@ -12831,7 +13051,7 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\InvoiceLines">
+    design-time-name="Package\Extract OLTP to Staging\Categories">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12839,7 +13059,7 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_InvoiceLine">
+    design-time-name="Package\Extract OLTP to Staging\STG_Families">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12851,126 +13071,8 @@ WHERE NOT EXISTS (
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Extract ECB Rates">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="192.8,41.6"
-          Id="Package\Extract ECB Rates\Read ECB Historical CSV"
-          TopLeft="207.919996966124,44.9999993294477" />
-        <NodeLayout
-          Size="203.2,41.6"
-          Id="Package\Extract ECB Rates\UnPivot Currency Columns"
-          TopLeft="202.719996966124,145.99999782443" />
-        <EdgeLayout
-          Id="Package\Extract ECB Rates.Paths[Output origine file flat]"
-          TopLeft="304.319996966124,86.5999993294477">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.3999984949827"
-              Start="0,0"
-              End="0,51.8999984949827">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,51.8999984949827" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="179.2,41.6"
-          Id="Package\Extract ECB Rates\Filter Valid ECB Rates"
-          TopLeft="214.719996966124,269.999995976687" />
-        <EdgeLayout
-          Id="Package\Extract ECB Rates.Paths[Output UnPivot]"
-          TopLeft="304.319996966124,187.59999782443">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,82.3999981522561"
-              Start="0,0"
-              End="0,74.8999981522561">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,74.8999981522561" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="226.4,41.6"
-          Id="Package\Extract ECB Rates\Convert Rate and Currecy Code"
-          TopLeft="191.119996966124,378.99999435246" />
-        <EdgeLayout
-          Id="Package\Extract ECB Rates.Paths[Valid_Rates]"
-          TopLeft="304.319996966124,311.599995976687">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,67.3999983757734"
-              Start="0,0"
-              End="0,59.8999983757734">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,59.8999983757734" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-26.58076171875,24.4187491878867,53.1615234375,11.0625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="205.6,41.6"
-          Id="Package\Extract ECB Rates\Load STG_ExcchangeRates"
-          TopLeft="201.519996966124,499.999992549419" />
-        <EdgeLayout
-          Id="Package\Extract ECB Rates.Paths[Output colonna derivata]"
-          TopLeft="304.319996966124,420.59999435246">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,79.3999981969595"
-              Start="0,0"
-              End="0,71.8999981969595">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,71.8999981969595" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract ECB Rates\Load STG_ExcchangeRates">
+    design-time-name="Package\Extract OLTP to Staging\STG_Zones">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -12988,101 +13090,45 @@ WHERE NOT EXISTS (
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="180,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Read STG_Customers"
-          TopLeft="417.809999266118,44.9999993294478" />
-        <NodeLayout
-          Size="189.6,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Fuzzy Group Customers"
-          TopLeft="601.059996267259,392.562494150363" />
-        <NodeLayout
-          Size="217.6,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Split Survivors and Duplicates"
-          TopLeft="550.859996937811,496.312492604367" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[Output raggruppamento fuzzy]"
-          TopLeft="695.226663269202,434.162494150363">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,62.1499984540044"
-              Start="0,0"
-              End="0,54.6499984540044">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,54.6499984540044" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+          Size="225.6,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources"
+          TopLeft="880.499991618097,604.249990995973" />
         <NodeLayout
           Size="198.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Load Customer_Survivors"
           TopLeft="36.3600074654816,741.749988947064" />
         <NodeLayout
+          Size="180,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Read STG_Customers"
+          TopLeft="417.809999266118,44.9999993294478" />
+        <NodeLayout
           Size="203.2,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Load Customer_Duplicates"
           TopLeft="551.209997016042,741.749988947064" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[Duplicates]"
-          TopLeft="656.234996976927,537.912492604367">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,203.837496342697"
-              Start="0,0"
-              End="0,196.337496342697">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,196.337496342697" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-23.232578125,92.3640606713483,46.46515625,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Split Between Sources"
+          TopLeft="882.499989755451,392.562494150363" />
+        <NodeLayout
+          Size="217.6,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Split Survivors and Duplicates"
+          TopLeft="550.859996937811,496.312492604367" />
         <NodeLayout
           Size="224.8,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Lookup Existing Dim_Customer"
           TopLeft="397.499996982515,123.749998155981" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[Output origine OLE DB]"
-          TopLeft="508.854998124316,86.5999993294478">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,37.1499988265336"
-              Start="0,0"
-              End="0,29.6499988265336">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.6499988265336" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
           Size="214.4,41.6"
           Id="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer"
           TopLeft="816.249990742653,222.499996684492" />
+        <NodeLayout
+          Size="166.4,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Union All Survivors"
+          TopLeft="51.7500034458934,500.062492548488" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\Fuzzy Deduplicate Customers\Fuzzy Group Customers"
+          TopLeft="601.059996267259,392.562494150363" />
         <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Output nessuna corrispondenza ricerca]"
           TopLeft="546.033330315848,165.349998155981">
@@ -13116,136 +13162,6 @@ WHERE NOT EXISTS (
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
               BoundingBox="102.272451307153,28.1023315606416,172.8717578125,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="182.4,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Split Between Sources"
-          TopLeft="882.499989755451,392.562494150363" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[Output ricerca fuzzy]"
-          TopLeft="923.449990742654,264.099996684492">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="50.249999012798,128.462497465871"
-              Start="0,0"
-              End="50.249999012798,120.962497465871">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,60.2312487329356" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,60.2312487329356"
-                    Point2="0,64.2312487329356"
-                    Point3="4,64.2312487329356" />
-                  <mssgle:LineSegment
-                    End="46.249999012798,64.2312487329356" />
-                  <mssgle:CubicBezierSegment
-                    Point1="46.249999012798,64.2312487329356"
-                    Point2="50.249999012798,64.2312487329356"
-                    Point3="50.249999012798,68.2312487329356" />
-                  <mssgle:LineSegment
-                    End="50.249999012798,120.962497465871" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="225.6,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources"
-          TopLeft="880.499991618097,604.249990995973" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[DuplicateBetweenSources]"
-          TopLeft="973.699989755451,434.162494150363">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="19.6000018626454,170.08749684561"
-              Start="0,0"
-              End="19.6000018626454,162.58749684561">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,81.0437484228052" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,81.0437484228052"
-                    Point2="0,85.0437484228052"
-                    Point3="4,85.0437484228052" />
-                  <mssgle:LineSegment
-                    End="15.6000018626454,85.0437484228052" />
-                  <mssgle:CubicBezierSegment
-                    Point1="15.6000018626454,85.0437484228052"
-                    Point2="19.6000018626454,85.0437484228052"
-                    Point3="19.6000018626454,89.0437484228052" />
-                  <mssgle:LineSegment
-                    End="19.6000018626454,162.58749684561" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-47.4625771936773,90.0437484228052,114.52515625,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[NewToGroup]"
-          TopLeft="882.499989755451,413.362494150363">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-91.8399934881926,0"
-              Start="0,0"
-              End="-84.3399934881926,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-84.3399934881926,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-71.3709733065963,5,58.401953125,11.4140625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="166.4,41.6"
-          Id="Package\Fuzzy Deduplicate Customers\Union All Survivors"
-          TopLeft="51.7500034458934,500.062492548488" />
-        <EdgeLayout
-          Id="Package\Fuzzy Deduplicate Customers.Paths[Survivors]"
-          TopLeft="550.859996937811,518.987492576428">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-332.709993491918,0"
-              Start="0,0"
-              End="-325.209993491918,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="-325.209993491918,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-183.568238933459,5,41.926484375,9.5537109375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -13286,6 +13202,90 @@ WHERE NOT EXISTS (
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[NewToGroup]"
+          TopLeft="882.499989755451,413.362494150363">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-91.8399934881926,0"
+              Start="0,0"
+              End="-84.3399934881926,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-84.3399934881926,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-71.3709733065963,5,58.401953125,11.4140625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[Duplicates]"
+          TopLeft="656.234996976927,537.912492604367">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,203.837496342697"
+              Start="0,0"
+              End="0,196.337496342697">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,196.337496342697" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-23.232578125,92.3640606713483,46.46515625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[DuplicateBetweenSources]"
+          TopLeft="973.699989755451,434.162494150363">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.6000018626454,170.08749684561"
+              Start="0,0"
+              End="19.6000018626454,162.58749684561">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,81.0437484228052" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,81.0437484228052"
+                    Point2="0,85.0437484228052"
+                    Point3="4,85.0437484228052" />
+                  <mssgle:LineSegment
+                    End="15.6000018626454,85.0437484228052" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.6000018626454,85.0437484228052"
+                    Point2="19.6000018626454,85.0437484228052"
+                    Point3="19.6000018626454,89.0437484228052" />
+                  <mssgle:LineSegment
+                    End="19.6000018626454,162.58749684561" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-47.4625771936773,90.0437484228052,114.52515625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package\Fuzzy Deduplicate Customers.Paths[Unione input multipli Output 1]"
           TopLeft="135.255005455687,541.662492548488">
           <EdgeLayout.Curve>
@@ -13304,17 +13304,132 @@ WHERE NOT EXISTS (
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[Survivors]"
+          TopLeft="550.859996937811,518.987492576428">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-332.709993491918,0"
+              Start="0,0"
+              End="-325.209993491918,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-325.209993491918,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-183.568238933459,5,41.926484375,9.5537109375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[Output ricerca fuzzy]"
+          TopLeft="923.449990742654,264.099996684492">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50.249999012798,128.462497465871"
+              Start="0,0"
+              End="50.249999012798,120.962497465871">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.2312487329356" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,60.2312487329356"
+                    Point2="0,64.2312487329356"
+                    Point3="4,64.2312487329356" />
+                  <mssgle:LineSegment
+                    End="46.249999012798,64.2312487329356" />
+                  <mssgle:CubicBezierSegment
+                    Point1="46.249999012798,64.2312487329356"
+                    Point2="50.249999012798,64.2312487329356"
+                    Point3="50.249999012798,68.2312487329356" />
+                  <mssgle:LineSegment
+                    End="50.249999012798,120.962497465871" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[Output raggruppamento fuzzy]"
+          TopLeft="695.226663269202,434.162494150363">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62.1499984540044"
+              Start="0,0"
+              End="0,54.6499984540044">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.6499984540044" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Fuzzy Deduplicate Customers.Paths[Output origine OLE DB]"
+          TopLeft="508.854998124316,86.5999993294478">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.1499988265336"
+              Start="0,0"
+              End="0,29.6499988265336">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6499988265336" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Fuzzy Deduplicate Customers\Read STG_Customers">
+    design-time-name="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -13328,6 +13443,14 @@ WHERE NOT EXISTS (
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Fuzzy Deduplicate Customers\Read STG_Customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -13350,7 +13473,7 @@ WHERE NOT EXISTS (
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -13360,7 +13483,7 @@ WHERE NOT EXISTS (
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -13369,19 +13492,6 @@ WHERE NOT EXISTS (
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Fuzzy Deduplicate Customers\Fuzzy Lookup Dim_Customer">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Fuzzy Deduplicate Customers\Load DuplicateBetweenSources">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
