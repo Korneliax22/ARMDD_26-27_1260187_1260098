@@ -11,14 +11,15 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="32"
-  DTS:VersionGUID="{1FDD0ABC-A759-4DE6-9182-6CFEAE0D4F03}">
+  DTS:VersionBuild="34"
+  DTS:VersionGUID="{F068B518-8A06-407B-B14A-420870DE2EE1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[CSV_ECB_Rates]"
       DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
       DTS:DTSID="{19DB9570-6804-4C29-B2EC-ECDA22CEEF60}"
       DTS:ObjectName="CSV_ECB_Rates">
       <DTS:PropertyExpression
@@ -427,6 +428,7 @@
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[SA_Script_File]"
       DTS:CreationName="FILE"
+      DTS:DelayValidation="True"
       DTS:DTSID="{BDCBE4D7-893C-4363-9B1B-A53F0B78C638}"
       DTS:ObjectName="SA_Script_File">
       <DTS:PropertyExpression
@@ -497,6 +499,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Staging Area Database"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{7F851079-6834-4739-A7CD-A753598220C0}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -12217,7 +12220,7 @@ WHERE NOT EXISTS (
         <NodeLayout
           Size="190.4,41.6"
           Id="Package\Extract OLTP to Staging"
-          TopLeft="209.285714731228,481.023529066563" />
+          TopLeft="210.000000447034,479.494117303198" />
         <NodeLayout
           Size="160.8,41.6"
           Id="Package\Foreach SA Table Script\Execute SA Script"
@@ -12228,7 +12231,7 @@ WHERE NOT EXISTS (
           PanelSize="238.4,117.6"
           Size="238.4,160.8"
           Id="Package\Foreach SA Table Script"
-          TopLeft="101.314285875462,124.647058714271" />
+          TopLeft="101.314285875462,123.882352832588" />
         <NodeLayout
           Size="216,41.6"
           Id="Package\Fuzzy Deduplicate Customers"
@@ -12237,6 +12240,10 @@ WHERE NOT EXISTS (
           Size="212.8,41.6"
           Id="Package\Populate Customer_Mapping"
           TopLeft="312.057143054811,811.541175960494" />
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\Read ETL_Watermark"
+          TopLeft="250.514286067048,370.882352616084" />
         <NodeLayout
           Size="149.6,41.6"
           Id="Package\Seed EUR Base"
@@ -12247,26 +12254,60 @@ WHERE NOT EXISTS (
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="16.9428571048445,47.1058822751865"
+              EndConnector="16.9428571048445,46.3411763935038"
               Start="0,0"
-              End="16.9428571048445,39.6058822751865">
+              End="16.9428571048445,38.8411763935038">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19.5529411375933" />
+                    End="0,19.1705881967519" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19.5529411375933"
-                    Point2="0,23.5529411375933"
-                    Point3="4,23.5529411375933" />
+                    Point1="0,19.1705881967519"
+                    Point2="0,23.1705881967519"
+                    Point3="4,23.1705881967519" />
                   <mssgle:LineSegment
-                    End="12.9428571048445,23.5529411375933" />
+                    End="12.9428571048445,23.1705881967519" />
                   <mssgle:CubicBezierSegment
-                    Point1="12.9428571048445,23.5529411375933"
-                    Point2="16.9428571048445,23.5529411375933"
-                    Point3="16.9428571048445,27.5529411375933" />
+                    Point1="12.9428571048445,23.1705881967519"
+                    Point2="16.9428571048445,23.1705881967519"
+                    Point3="16.9428571048445,27.1705881967519" />
                   <mssgle:LineSegment
-                    End="16.9428571048445,39.6058822751865" />
+                    End="16.9428571048445,38.8411763935038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="220.514285875462,284.682352832588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="120.400000191586,86.1999997834957"
+              Start="0,0"
+              End="120.400000191586,78.6999997834957">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.0999998917478" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,39.0999998917478"
+                    Point2="0,43.0999998917478"
+                    Point3="4,43.0999998917478" />
+                  <mssgle:LineSegment
+                    End="116.400000191586,43.0999998917478" />
+                  <mssgle:CubicBezierSegment
+                    Point1="116.400000191586,43.0999998917478"
+                    Point2="120.400000191586,43.0999998917478"
+                    Point3="120.400000191586,47.0999998917478" />
+                  <mssgle:LineSegment
+                    End="120.400000191586,78.6999997834957" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12277,30 +12318,30 @@ WHERE NOT EXISTS (
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="304.485714731228,522.623529066563">
+          TopLeft="305.200000447034,521.094117303198">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-9.51428586481802,44.8117646301392"
+              EndConnector="-10.2285715806241,46.3411763935052"
               Start="0,0"
-              End="-9.51428586481802,37.3117646301392">
+              End="-10.2285715806241,38.8411763935052">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,18.4058823150696" />
+                    End="0,19.1705881967526" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,18.4058823150696"
-                    Point2="0,22.4058823150696"
-                    Point3="-4,22.4058823150696" />
+                    Point1="0,19.1705881967526"
+                    Point2="0,23.1705881967526"
+                    Point3="-4,23.1705881967526" />
                   <mssgle:LineSegment
-                    End="-5.51428586481802,22.4058823150696" />
+                    End="-6.22857158062413,23.1705881967526" />
                   <mssgle:CubicBezierSegment
-                    Point1="-5.51428586481802,22.4058823150696"
-                    Point2="-9.51428586481802,22.4058823150696"
-                    Point3="-9.51428586481802,26.4058823150696" />
+                    Point1="-6.22857158062413,23.1705881967526"
+                    Point2="-10.2285715806241,23.1705881967526"
+                    Point3="-10.2285715806241,27.1705881967526" />
                   <mssgle:LineSegment
-                    End="-9.51428586481802,37.3117646301392" />
+                    End="-10.2285715806241,38.8411763935052" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12411,70 +12452,32 @@ WHERE NOT EXISTS (
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="180.8,41.6"
-          Id="Package\Read ETL_Watermark"
-          TopLeft="250.514286067048,370.882352616084" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="220.514285875462,285.447058714271">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="120.400000191586,85.4352939018126"
-              Start="0,0"
-              End="120.400000191586,77.9352939018126">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,38.7176469509063" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,38.7176469509063"
-                    Point2="0,42.7176469509063"
-                    Point3="4,42.7176469509063" />
-                  <mssgle:LineSegment
-                    End="116.400000191586,42.7176469509063" />
-                  <mssgle:CubicBezierSegment
-                    Point1="116.400000191586,42.7176469509063"
-                    Point2="120.400000191586,42.7176469509063"
-                    Point3="120.400000191586,46.7176469509063" />
-                  <mssgle:LineSegment
-                    End="120.400000191586,77.9352939018126" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
           TopLeft="340.914286067048,412.482352616084">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-36.4285713358195,68.5411764504796"
+              EndConnector="-35.7142856200139,67.0117646871137"
               Start="0,0"
-              End="-36.4285713358195,61.0411764504796">
+              End="-35.7142856200139,59.5117646871137">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.2705882252398" />
+                    End="0,29.5058823435569" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,30.2705882252398"
-                    Point2="0,34.2705882252398"
-                    Point3="-4,34.2705882252398" />
+                    Point1="0,29.5058823435569"
+                    Point2="0,33.5058823435569"
+                    Point3="-4,33.5058823435569" />
                   <mssgle:LineSegment
-                    End="-32.4285713358195,34.2705882252398" />
+                    End="-31.7142856200139,33.5058823435569" />
                   <mssgle:CubicBezierSegment
-                    Point1="-32.4285713358195,34.2705882252398"
-                    Point2="-36.4285713358195,34.2705882252398"
-                    Point3="-36.4285713358195,38.2705882252398" />
+                    Point1="-31.7142856200139,33.5058823435569"
+                    Point2="-35.7142856200139,33.5058823435569"
+                    Point3="-35.7142856200139,37.5058823435569" />
                   <mssgle:LineSegment
-                    End="-36.4285713358195,61.0411764504796" />
+                    End="-35.7142856200139,59.5117646871137" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12956,10 +12959,15 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\Suppliers">
+    design-time-name="Package\Extract OLTP to Staging\STG_Zones">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -13072,15 +13080,10 @@ WHERE NOT EXISTS (
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Extract OLTP to Staging\STG_Zones">
+    design-time-name="Package\Extract OLTP to Staging\Suppliers">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

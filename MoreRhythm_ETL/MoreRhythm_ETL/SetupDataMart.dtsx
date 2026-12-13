@@ -11,14 +11,15 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package2"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{350AD7F6-3BB4-4276-AD47-4CA3057070FA}">
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{F4DDFDB6-F8E2-4D65-9EA8-129A7CC3AD36}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[DM_Script_File]"
       DTS:CreationName="FILE"
+      DTS:DelayValidation="True"
       DTS:DTSID="{38CC67CD-C078-41BF-B675-41CFD503E89C}"
       DTS:ObjectName="DM_Script_File">
       <DTS:PropertyExpression
@@ -44,6 +45,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Data Mart Database"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{8E01AE75-170D-47A6-B318-F2D9A1DA0348}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"

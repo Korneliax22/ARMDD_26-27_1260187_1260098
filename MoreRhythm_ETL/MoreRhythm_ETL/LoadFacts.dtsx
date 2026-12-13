@@ -11,8 +11,8 @@
   DTS:LocaleID="1040"
   DTS:ObjectName="Package4"
   DTS:PackageType="5"
-  DTS:VersionBuild="52"
-  DTS:VersionGUID="{9CE2D96D-6CC5-42BF-BADB-293C2D545C79}">
+  DTS:VersionBuild="53"
+  DTS:VersionGUID="{3C5F8B33-E824-4748-A854-11D986629CAF}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -20,6 +20,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Fact_CurrencyRate FKs"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{0CC9DB60-E83E-46C2-8F7B-93E72B742AB0}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -37,6 +38,7 @@
     <DTS:Executable
       DTS:refId="Package\Create Fact_Sales &amp; Chief FKs"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{D276E5A9-9837-4C29-8838-C8C3D422D090}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -54,6 +56,7 @@
     <DTS:Executable
       DTS:refId="Package\Drop Fact_CurrencyRate FKs"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{24083198-1B9A-4D9D-A416-2394770C52D1}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -71,6 +74,7 @@
     <DTS:Executable
       DTS:refId="Package\Drop Fact_Sales &amp; Chief FKs"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{082B0EF2-1D54-44AC-8CFC-2E755682E217}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -7908,59 +7912,59 @@ WHERE InvoiceLineStampID = ?</property>
               startId="Package\Load Fact_Sales\Fact Changed?.Outputs[Changed]" />
             <path
               refId="Package\Load Fact_Sales.Paths[Derived Column Output10]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 2]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 1]"
               name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQL Dim_Customer.Outputs[Derived Column Output]" />
+              startId="Package\Load Fact_Sales\DQP Invalid Numeric.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Fact_Sales.Paths[Derived Column Output9]"
-              endId="Package\Load Fact_Sales\Fact Already Exists?.Inputs[Lookup Input]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\Calc EUR Measures.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output8]"
-              endId="Package\Load Fact_Sales\Calc EUR Measures.Inputs[Derived Column Input]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\Calc Original Measures &amp; RateToEUR.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output6]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 8]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP InvoiceDateKey.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output5]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 5]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP Dim_Employee.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output7]"
-              endId="Package\Load Fact_Sales\Lookup Dim_Customer.Inputs[Lookup Input]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\Normalize PaymentDateKey.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output3]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 4]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP Dim_Currency.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output2]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 7]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP ECB ExchangeRate.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output1]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 6]"
-              name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP Dim_Supplier.Outputs[Derived Column Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output]"
               endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load Fact_Sales\DQP Dim_Product.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Fact_Sales.Paths[Derived Column Output4]"
-              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 1]"
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output8]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 6]"
               name="Derived Column Output"
-              startId="Package\Load Fact_Sales\DQP Invalid Numeric.Outputs[Derived Column Output]" />
+              startId="Package\Load Fact_Sales\DQP Dim_Supplier.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output6]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 4]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\DQP Dim_Currency.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output5]"
+              endId="Package\Load Fact_Sales\Lookup Dim_Customer.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\Normalize PaymentDateKey.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output7]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 7]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\DQP ECB ExchangeRate.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output3]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 8]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\DQP InvoiceDateKey.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output2]"
+              endId="Package\Load Fact_Sales\Calc EUR Measures.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\Calc Original Measures &amp; RateToEUR.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output1]"
+              endId="Package\Load Fact_Sales\Fact Already Exists?.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\Calc EUR Measures.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\DQL Dim_Customer.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Derived Column Output4]"
+              endId="Package\Load Fact_Sales\Union All DQP.Inputs[Union All Input 5]"
+              name="Derived Column Output"
+              startId="Package\Load Fact_Sales\DQP Dim_Employee.Outputs[Derived Column Output]" />
             <path
               refId="Package\Load Fact_Sales.Paths[Invalid_Numeric_Or_Null]"
               endId="Package\Load Fact_Sales\DQP Invalid Numeric.Inputs[Derived Column Input]"
@@ -7968,49 +7972,49 @@ WHERE InvoiceLineStampID = ?</property>
               startId="Package\Load Fact_Sales\Check Data Quality.Outputs[Invalid_Numeric_Or_Null]" />
             <path
               refId="Package\Load Fact_Sales.Paths[Lookup Match Output6]"
-              endId="Package\Load Fact_Sales\Fact Changed?.Inputs[Conditional Split Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Fact Already Exists?.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output8]"
-              endId="Package\Load Fact_Sales\Lookup Dim_Supplier.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup Dim_Employee.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output7]"
-              endId="Package\Load Fact_Sales\Calc Original Measures &amp; RateToEUR.Inputs[Derived Column Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup ECB ExchangeRate.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output5]"
-              endId="Package\Load Fact_Sales\Lookup PaymentDateKey.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup InvoiceDateKey.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output3]"
-              endId="Package\Load Fact_Sales\Lookup InvoiceDateKey.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup Dim_Currency.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output2]"
-              endId="Package\Load Fact_Sales\Lookup Dim_Product.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup Dim_Customer.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output1]"
               endId="Package\Load Fact_Sales\Lookup Dim_Employee.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load Fact_Sales\Lookup Dim_Product.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output]"
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output8]"
+              endId="Package\Load Fact_Sales\Normalize PaymentDateKey.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Lookup PaymentDateKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output7]"
               endId="Package\Load Fact_Sales\Lookup ECB ExchangeRate.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load Fact_Sales\Lookup Dim_Supplier.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load Fact_Sales.Paths[Lookup Match Output4]"
-              endId="Package\Load Fact_Sales\Normalize PaymentDateKey.Inputs[Derived Column Input]"
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output5]"
+              endId="Package\Load Fact_Sales\Lookup Dim_Product.Inputs[Lookup Input]"
               name="Lookup Match Output"
-              startId="Package\Load Fact_Sales\Lookup PaymentDateKey.Outputs[Lookup Match Output]" />
+              startId="Package\Load Fact_Sales\Lookup Dim_Customer.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output3]"
+              endId="Package\Load Fact_Sales\Lookup PaymentDateKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Lookup InvoiceDateKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output2]"
+              endId="Package\Load Fact_Sales\Calc Original Measures &amp; RateToEUR.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Lookup ECB ExchangeRate.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output1]"
+              endId="Package\Load Fact_Sales\Lookup Dim_Supplier.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Lookup Dim_Employee.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output]"
+              endId="Package\Load Fact_Sales\Fact Changed?.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Fact Already Exists?.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Fact_Sales.Paths[Lookup Match Output4]"
+              endId="Package\Load Fact_Sales\Lookup InvoiceDateKey.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Fact_Sales\Lookup Dim_Currency.Outputs[Lookup Match Output]" />
             <path
               refId="Package\Load Fact_Sales.Paths[Lookup No Match Output]"
               endId="Package\Load Fact_Sales\Insert Fact_Sales.Inputs[OLE DB Destination Input]"
@@ -8073,6 +8077,7 @@ WHERE InvoiceLineStampID = ?</property>
     <DTS:Executable
       DTS:refId="Package\Update ETL_Watermark"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{D9C7EE4D-F679-4469-BD6E-B40DE1A69C56}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -8157,7 +8162,7 @@ WHERE InvoiceLineStampID = ?</property>
         <NodeLayout
           Size="220,41.6"
           Id="Package\Create Fact_Sales &amp; Chief FKs"
-          TopLeft="152,427" />
+          TopLeft="152.714285715806,427" />
         <NodeLayout
           Size="214.4,41.6"
           Id="Package\Drop Fact_CurrencyRate FKs"
@@ -8165,7 +8170,7 @@ WHERE InvoiceLineStampID = ?</property>
         <NodeLayout
           Size="212.8,41.6"
           Id="Package\Drop Fact_Sales &amp; Chief FKs"
-          TopLeft="100,271" />
+          TopLeft="100,271.764705881683" />
         <NodeLayout
           Size="193.6,41.6"
           Id="Package\Load Fact_CurrencyRate"
@@ -8214,30 +8219,30 @@ WHERE InvoiceLineStampID = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="192,146">
+          TopLeft="191.8,145.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="25,46"
+              EndConnector="25.3999999999999,46.4"
               Start="0,0"
-              End="25,38.5">
+              End="25.3999999999999,38.9">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,19" />
+                    End="0,19.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,19"
-                    Point2="0,23"
-                    Point3="4,23" />
+                    Point1="0,19.2"
+                    Point2="0,23.2"
+                    Point3="4,23.2" />
                   <mssgle:LineSegment
-                    End="21,23" />
+                    End="21.3999999999999,23.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="21,23"
-                    Point2="25,23"
-                    Point3="25,27" />
+                    Point1="21.3999999999999,23.2"
+                    Point2="25.3999999999999,23.2"
+                    Point3="25.3999999999999,27.2" />
                   <mssgle:LineSegment
-                    End="25,38.5" />
+                    End="25.3999999999999,38.9" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8248,30 +8253,30 @@ WHERE InvoiceLineStampID = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="217,234">
+          TopLeft="217.2,233.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-10.5,37"
+              EndConnector="-10.8,38.1647058816827"
               Start="0,0"
-              End="-10.5,29.5">
+              End="-10.8,30.6647058816827">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.5" />
+                    End="0,15.0823529408414" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14.5"
-                    Point2="0,18.5"
-                    Point3="-4,18.5" />
+                    Point1="0,15.0823529408414"
+                    Point2="0,19.0823529408414"
+                    Point3="-4,19.0823529408414" />
                   <mssgle:LineSegment
-                    End="-6.5,18.5" />
+                    End="-6.79999999999995,19.0823529408414" />
                   <mssgle:CubicBezierSegment
-                    Point1="-6.5,18.5"
-                    Point2="-10.5,18.5"
-                    Point3="-10.5,22.5" />
+                    Point1="-6.79999999999995,19.0823529408414"
+                    Point2="-10.8,19.0823529408414"
+                    Point3="-10.8,23.0823529408414" />
                   <mssgle:LineSegment
-                    End="-10.5,29.5" />
+                    End="-10.8,30.6647058816827" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8282,30 +8287,30 @@ WHERE InvoiceLineStampID = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="206.5,313">
+          TopLeft="206.4,313.364705881683">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="38,36"
+              EndConnector="38.2,35.6352941183173"
               Start="0,0"
-              End="38,28.5">
+              End="38.2,28.1352941183173">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14" />
+                    End="0,13.8176470591586" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14"
-                    Point2="0,18"
-                    Point3="4,18" />
+                    Point1="0,13.8176470591586"
+                    Point2="0,17.8176470591586"
+                    Point3="4,17.8176470591586" />
                   <mssgle:LineSegment
-                    End="34,18" />
+                    End="34.2,17.8176470591586" />
                   <mssgle:CubicBezierSegment
-                    Point1="34,18"
-                    Point2="38,18"
-                    Point3="38,22" />
+                    Point1="34.2,17.8176470591586"
+                    Point2="38.2,17.8176470591586"
+                    Point3="38.2,21.8176470591586" />
                   <mssgle:LineSegment
-                    End="38,28.5" />
+                    End="38.2,28.1352941183173" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8316,30 +8321,30 @@ WHERE InvoiceLineStampID = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="244.5,391">
+          TopLeft="244.6,390.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="17.5,36"
+              EndConnector="18.1142857158062,36.4"
               Start="0,0"
-              End="17.5,28.5">
+              End="18.1142857158062,28.9">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14" />
+                    End="0,14.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,14"
-                    Point2="0,18"
-                    Point3="4,18" />
+                    Point1="0,14.2"
+                    Point2="0,18.2"
+                    Point3="4,18.2" />
                   <mssgle:LineSegment
-                    End="13.5,18" />
+                    End="14.1142857158062,18.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="13.5,18"
-                    Point2="17.5,18"
-                    Point3="17.5,22" />
+                    Point1="14.1142857158062,18.2"
+                    Point2="18.1142857158062,18.2"
+                    Point3="18.1142857158062,22.2" />
                   <mssgle:LineSegment
-                    End="17.5,28.5" />
+                    End="18.1142857158062,28.9" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8350,30 +8355,30 @@ WHERE InvoiceLineStampID = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="262,469">
+          TopLeft="262.714285715806,468.6">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-31.5,42"
+              EndConnector="-32.1142857158062,42.3999999999999"
               Start="0,0"
-              End="-31.5,34.5">
+              End="-32.1142857158062,34.8999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,17" />
+                    End="0,17.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,17"
-                    Point2="0,21"
-                    Point3="-4,21" />
+                    Point1="0,17.2"
+                    Point2="0,21.2"
+                    Point3="-4,21.2" />
                   <mssgle:LineSegment
-                    End="-27.5,21" />
+                    End="-28.1142857158062,21.2" />
                   <mssgle:CubicBezierSegment
-                    Point1="-27.5,21"
-                    Point2="-31.5,21"
-                    Point3="-31.5,25" />
+                    Point1="-28.1142857158062,21.2"
+                    Point2="-32.1142857158062,21.2"
+                    Point3="-32.1142857158062,25.2" />
                   <mssgle:LineSegment
-                    End="-31.5,34.5" />
+                    End="-32.1142857158062,34.8999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -9117,7 +9122,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output8]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output1]"
           TopLeft="380,832">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9153,7 +9158,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output7]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output2]"
           TopLeft="459.25,999">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9177,7 +9182,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output6]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output]"
           TopLeft="383.666666666667,1269">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9213,7 +9218,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output5]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output3]"
           TopLeft="349,379">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9237,7 +9242,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output4]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output8]"
           TopLeft="352,488">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9273,7 +9278,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output3]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output4]"
           TopLeft="348.75,283">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9297,7 +9302,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output2]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output5]"
           TopLeft="380,669">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9333,7 +9338,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output1]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output6]"
           TopLeft="368.388888888889,760">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9369,7 +9374,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Lookup Match Output]"
+          Id="Package\Load Fact_Sales.Paths[Lookup Match Output7]"
           TopLeft="426.5,911">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9441,7 +9446,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output10]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output]"
           TopLeft="86,636">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9475,7 +9480,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output9]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output1]"
           TopLeft="453.5,1166">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9509,7 +9514,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output8]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output2]"
           TopLeft="457.25,1090">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9531,7 +9536,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output7]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output5]"
           TopLeft="364.5,584">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9565,7 +9570,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output6]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output3]"
           TopLeft="199.75,352.833333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9599,7 +9604,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output5]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output4]"
           TopLeft="105.071428571429,810">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9633,7 +9638,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output4]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output10]"
           TopLeft="551.5,267">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9667,7 +9672,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output3]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output6]"
           TopLeft="226.142857142857,275.238095238095">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9701,7 +9706,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output2]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output7]"
           TopLeft="143.142857142857,982.857142857143">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9735,7 +9740,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output1]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output8]"
           TopLeft="113.928571428571,898.571428571429">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -9769,7 +9774,7 @@ WHERE InvoiceLineStampID = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load Fact_Sales.Paths[Derived Column Output]"
+          Id="Package\Load Fact_Sales.Paths[Derived Column Output9]"
           TopLeft="100.166666666667,723.111111111111">
           <EdgeLayout.Curve>
             <mssgle:Curve
